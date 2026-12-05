@@ -5,190 +5,464 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الشركة الافتراضية التفاعلية</title>
 <link rel="icon" href="data:,">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
 <style>
-:root{--pri:#1f2a44;--pri2:#2e3d63;--bg:#f6f4ef;--sf:#fffdf9;--tx:#1c1f26;--mu:#6f6b63;--bd:#e6e1d6;--ac:#8f6f3a;--ok:#059669;--no:#dc2626;--sub:#f0f2f5;--r:12px;font-family:'Tajawal','Cairo',sans-serif;box-sizing:border-box;color-scheme:light}
-html[data-theme="dark"]{--pri:#4a5d8f;--pri2:#5c70a6;--bg:#12151c;--sf:#1b1f29;--tx:#ece8df;--mu:#a29d92;--bd:#2d3240;--ac:#a8844c;--sub:#232b36;color-scheme:dark}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pri:#4a5d8f;--pri2:#5c70a6;--bg:#12151c;--sf:#1b1f29;--tx:#ece8df;--mu:#a29d92;--bd:#2d3240;--ac:#a8844c;--sub:#232b36;color-scheme:dark}}
+:root{
+  --brand-900:#0b1220;
+  --brand-800:#111a2e;
+  --brand-700:#1b2942;
+  --brand-600:#2b3d5c;
+  --brand-500:#3d5480;
+  --gold-600:#b8894a;
+  --gold-500:#c9a96e;
+  --gold-100:#f3ead9;
+
+  --ink-900:#0f1420;
+  --ink-700:#333b4d;
+  --ink-500:#5b6478;
+  --ink-300:#9aa2b1;
+  --line:#e7e3db;
+  --surface:#ffffff;
+  --surface-2:#faf8f4;
+  --bg:#f4f1ea;
+
+  --ok:#0f9d76;
+  --warn:#d98a1a;
+  --no:#d94848;
+  --info:#3b82f6;
+
+  --sh-1:0 1px 2px rgba(15,20,32,.06),0 1px 1px rgba(15,20,32,.04);
+  --sh-2:0 4px 12px rgba(15,20,32,.08),0 2px 4px rgba(15,20,32,.05);
+  --sh-3:0 12px 28px rgba(15,20,32,.12),0 4px 8px rgba(15,20,32,.06);
+  --sh-gold:0 8px 22px rgba(184,137,74,.28);
+
+  --r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:24px;
+  --sp-1:6px;--sp-2:10px;--sp-3:14px;--sp-4:20px;--sp-5:28px;--sp-6:40px;
+  --font-ui:'Tajawal',system-ui,sans-serif;
+  --font-display:'Cairo',system-ui,sans-serif;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --ink-900:#eef0f5;--ink-700:#c8cddb;--ink-500:#8b93a7;--ink-300:#5d6478;
+  --line:#252c3d;--surface:#141a27;--surface-2:#1a2131;--bg:#0d121c;
+  --brand-700:#22304a;--brand-600:#2a3a56;
+  --sh-1:0 1px 2px rgba(0,0,0,.4);
+  --sh-2:0 6px 18px rgba(0,0,0,.35);
+  --sh-3:0 16px 36px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink-900:#eef0f5;--ink-700:#c8cddb;--ink-500:#8b93a7;--ink-300:#5d6478;
+    --line:#252c3d;--surface:#141a27;--surface-2:#1a2131;--bg:#0d121c;
+    --brand-700:#22304a;--brand-600:#2a3a56;
+    --sh-1:0 1px 2px rgba(0,0,0,.4);
+    --sh-2:0 6px 18px rgba(0,0,0,.35);
+    --sh-3:0 16px 36px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
-body{background:var(--bg);color:var(--tx);line-height:1.6;font-size:15px;overflow-x:hidden}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-
-/* كبسات 3D ثلاثية الأبعاد */
-.btn{
-  position:relative;background:linear-gradient(180deg,var(--pri2),var(--pri));color:#fff;border:1px solid #ffffff26;
-  border-radius:10px;padding:9px 18px;cursor:pointer;font-weight:700;
-  transition:transform .14s cubic-bezier(.22,1,.36,1),box-shadow .14s cubic-bezier(.22,1,.36,1),filter .14s;
-  box-shadow:0 5px 0 #0d1322,0 10px 18px #161f362e,inset 0 1px 0 #ffffff44;
-  transform:translateY(-2px);min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px
+body{
+  background:
+    radial-gradient(1200px 600px at 100% -10%,rgba(201,169,110,.10),transparent 60%),
+    radial-gradient(900px 500px at -10% 110%,rgba(59,130,246,.08),transparent 55%),
+    var(--bg);
+  color:var(--ink-900);line-height:1.6;font-size:15px;overflow-x:hidden;
+  font-family:var(--font-ui);-webkit-font-smoothing:antialiased;
 }
-.btn:hover{transform:translateY(-4px);box-shadow:0 7px 0 #0d1322,0 14px 24px #161f363d,inset 0 1px 0 #ffffff55;filter:brightness(1.04)}
-.btn:active{transform:translateY(3px) scale(.985);box-shadow:0 1px 0 #0d1322,0 3px 8px #161f3622,inset 0 2px 5px #0004}
-.btn:disabled{opacity:.42;cursor:not-allowed;transform:translateY(1px);box-shadow:0 2px 0 #0d132266}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold-600);outline-offset:2px}
+h1,h2,h3,.logo b,.stat b{font-family:var(--font-display)}
 
-.btn.g{background:linear-gradient(180deg,#a68246,var(--ac));box-shadow:0 5px 0 #5b441e,0 10px 18px #8f6f3a33,inset 0 1px 0 #ffffff44}
-.btn.g:hover{box-shadow:0 7px 0 #5b441e,0 14px 24px #8f6f3a44,inset 0 1px 0 #ffffff55}
-.btn.g:active{box-shadow:0 1px 0 #5b441e,inset 0 2px 5px #0004}
+/* ===== الأزرار ===== */
+.btn{
+  position:relative;
+  background:linear-gradient(180deg,var(--brand-600),var(--brand-700));
+  color:#fff;border:1px solid rgba(255,255,255,.10);
+  border-radius:10px;padding:10px 18px;cursor:pointer;font-weight:700;
+  transition:transform .12s ease,box-shadow .12s ease,filter .12s;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 14px rgba(27,41,66,.28),0 2px 0 #0b1220;
+  min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn:hover{filter:brightness(1.05);transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 22px rgba(27,41,66,.34),0 2px 0 #0b1220}
+.btn:active{transform:translateY(1px);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.35),0 0 0 #0b1220}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none}
+.btn.g{
+  background:linear-gradient(180deg,var(--gold-500),var(--gold-600));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px rgba(184,137,74,.34),0 2px 0 #6b4e28;
+}
+.btn.g:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 10px 24px rgba(184,137,74,.44),0 2px 0 #6b4e28}
+.btn.g:active{box-shadow:inset 0 2px 6px rgba(0,0,0,.3),0 0 0 #6b4e28}
+.btn.d{
+  background:linear-gradient(180deg,#e25a5a,#c33b3b);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px rgba(195,59,59,.3),0 2px 0 #6f1e1e;
+}
+.btn.d:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 10px 24px rgba(195,59,59,.4),0 2px 0 #6f1e1e}
+.btn.d:active{box-shadow:inset 0 2px 6px rgba(0,0,0,.3),0 0 0 #6f1e1e}
+.btn.o{
+  background:var(--surface-2);color:var(--ink-900);
+  border:1px solid var(--line);box-shadow:var(--sh-1);
+}
+.btn.o:hover{background:var(--surface);border-color:#d6cdbb;box-shadow:var(--sh-2)}
+.btn.o:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(0,0,0,.06)}
 
-.btn.d{background:linear-gradient(180deg,#ef4444,var(--no));box-shadow:0 5px 0 #7f1d1d,0 10px 18px #dc262633,inset 0 1px 0 #ffffff44}
-.btn.d:hover{box-shadow:0 7px 0 #7f1d1d,0 14px 24px #dc262644,inset 0 1px 0 #ffffff55}
-.btn.d:active{box-shadow:0 1px 0 #7f1d1d,inset 0 2px 5px #0004}
+.sm{padding:6px 12px;font-size:.82rem;min-height:34px;border-radius:8px}
+.sm.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 10px rgba(27,41,66,.22),0 1px 0 #0b1220}
+.sm.btn.g{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 10px rgba(184,137,74,.26),0 1px 0 #6b4e28}
+.sm.btn.d{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 10px rgba(195,59,59,.24),0 1px 0 #6f1e1e}
+.sm.btn.o{box-shadow:var(--sh-1)}
 
-.btn.o{background:linear-gradient(180deg,var(--sf),var(--sub));color:var(--tx);border:1px solid var(--bd);box-shadow:0 4px 0 #0000001a,0 6px 12px #00000012,inset 0 1px 0 #ffffff66}
-.btn.o:hover{border-color:var(--ac);box-shadow:0 6px 0 #00000022,0 10px 16px #0000001a,inset 0 1px 0 #ffffff88}
-.btn.o:active{transform:translateY(2px) scale(.985);box-shadow:0 1px 0 #0000001a}
+/* ===== الشريط الجانبي ===== */
+.side{
+  position:fixed;top:0;right:0;bottom:0;width:268px;
+  background:linear-gradient(180deg,var(--brand-900),var(--brand-800));
+  color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 0 18px;
+  display:flex;flex-direction:column;z-index:10;
+  box-shadow:var(--sh-3);border-left:1px solid rgba(255,255,255,.04);
+}
+.side::after{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold-500),transparent);
+  opacity:.9;
+}
+.logo{padding:0 20px 18px;border-bottom:1px solid rgba(201,169,110,.20);margin-bottom:12px}
+.logo b{
+  display:block;font-size:1.05rem;line-height:1.35;letter-spacing:.2px;
+  background:linear-gradient(180deg,var(--gold-100),var(--gold-500));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.logo small{color:rgba(255,255,255,.6);font-size:.75rem;display:block;margin-top:3px}
+.nav button{
+  display:flex;gap:10px;align-items:center;
+  width:calc(100% - 16px);margin:3px 8px;
+  background:transparent;border:1px solid transparent;
+  border-radius:10px;color:rgba(255,255,255,.78);
+  padding:10px 14px;text-align:right;cursor:pointer;
+  transition:background .18s,color .18s;
+  min-height:44px;font-weight:500;
+}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav button.on{
+  background:linear-gradient(180deg,rgba(201,169,110,.20),rgba(201,169,110,.08));
+  color:#f2e4c4;font-weight:700;
+  border:1px solid rgba(201,169,110,.35);
+  box-shadow:inset 0 0 0 1px rgba(201,169,110,.15),var(--sh-gold);
+}
+.nav i{font-style:normal;width:22px;text-align:center;opacity:.9;font-size:1.05rem}
+.who{margin-top:auto;padding:14px 20px;border-top:1px solid rgba(201,169,110,.20);font-size:.85rem}
+.who b{color:#f2e4c4;font-weight:700}
+.who span{display:block;color:rgba(255,255,255,.6);font-size:.78rem;margin-top:2px}
 
-.sm{padding:5px 12px;font-size:.82rem;min-height:34px;border-radius:8px;box-shadow:0 3px 0 #0d1322,0 6px 12px #161f3622,inset 0 1px 0 #ffffff3d}
-.sm:hover{box-shadow:0 5px 0 #0d1322,0 8px 16px #161f3630,inset 0 1px 0 #ffffff55}
-.sm:active{box-shadow:0 1px 0 #0d1322}
-.btn.o.sm{box-shadow:0 3px 0 #00000016,0 4px 8px #00000010}
-.btn.g.sm{box-shadow:0 3px 0 #5b441e,0 6px 12px #8f6f3a2b}
-.btn.d.sm{box-shadow:0 3px 0 #7f1d1d,0 6px 12px #dc26262b}
-
-.side{position:fixed;top:0;right:0;bottom:0;width:255px;background:#161f36;color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 0 18px;display:flex;flex-direction:column;z-index:10;box-shadow:-10px 0 30px #0002}
-.logo{padding:0 18px 16px;border-bottom:1px solid #b08d5755;margin-bottom:10px}
-.logo b{font-family:'Cairo',serif;display:block;font-size:1.1rem;color:#e8d5ae;line-height:1.35}
-.logo small{color:#ffffff99;font-size:.75rem}
-.nav button{display:flex;gap:10px;align-items:center;width:calc(100% - 16px);margin:3px 8px;background:linear-gradient(180deg,#ffffff0d,#ffffff05);border:1px solid #ffffff12;border-right:3px solid transparent;border-radius:9px;color:#ffffffcc;padding:10px 14px;text-align:right;cursor:pointer;transition:all .16s;box-shadow:0 3px 0 #0b101d;min-height:44px}
-.nav button:hover{background:#ffffff19;transform:translateY(-2px);box-shadow:0 5px 0 #0b101d,0 8px 14px #0004}
-.nav button:active{transform:translateY(2px);box-shadow:0 1px 0 #0b101d}
-.nav button.on{background:linear-gradient(180deg,#c9a96e26,#c9a96e14);color:#e8d5ae;font-weight:700;border-right-color:#c9a96e;box-shadow:0 3px 0 #0b101d,inset 0 0 0 1px #c9a96e44}
-.nav i{font-style:normal;width:22px;text-align:center;filter:grayscale(1) brightness(1.7);opacity:.85}
-.who{margin-top:auto;padding:14px 20px;border-top:1px solid #b08d5755;font-size:.85rem}
-.who span{display:block;color:#ffffff99;font-size:.78rem}
-
-.main{margin-right:255px;padding:24px 32px 40px;max-width:1160px;perspective:1400px}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap}
-.top h1{font-family:'Cairo',serif;font-size:1.75rem;font-weight:700;color:var(--tx)}
+/* ===== التخطيط الرئيسي ===== */
+.main{margin-right:268px;padding:26px 32px 40px;max-width:1180px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.top h1{font-family:var(--font-display);font-size:1.7rem;font-weight:700;color:var(--ink-900);letter-spacing:-.2px}
 .sp{margin-right:auto;display:flex;gap:8px;flex-wrap:wrap}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:0 2px 6px #1c1f260c;animation:up2 .35s ease backwards;position:relative;overflow:hidden;transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .18s ease-out,box-shadow .24s ease}
-.card h2{font-family:'Cairo',serif;font-size:1.2rem;font-weight:700;color:var(--tx);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--ac)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px}
-.stat{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;text-align:center;box-shadow:0 4px 0 #00000010,0 6px 14px #1c1f260c;border-top:3px solid var(--ac);animation:up2 .35s ease backwards;transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .18s ease-out,box-shadow .24s ease}
-.stat b{display:block;font-family:'Cairo',serif;font-size:1.95rem;color:var(--tx);font-weight:700}.stat span{color:var(--mu);font-size:.85rem}
-label{display:block;font-weight:600;margin:10px 0 4px;font-size:.86rem}
-input,select,textarea{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);transition:border-color .2s}
-input:focus,select:focus,textarea:focus{border-color:var(--pri)}
+
+/* ===== البطاقات ===== */
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:22px 24px;margin-bottom:var(--sp-3);
+  box-shadow:var(--sh-2);animation:riseIn .35s ease backwards;
+  transition:box-shadow .25s ease,border-color .25s ease,transform .25s ease;
+}
+.card:hover{box-shadow:var(--sh-3);border-color:#d9d2c2;transform:translateY(-2px)}
+.card h2{
+  font-family:var(--font-display);font-size:1.08rem;font-weight:700;
+  color:var(--ink-900);margin-bottom:16px;padding-bottom:12px;
+  position:relative;letter-spacing:.1px;
+}
+.card h2::after{
+  content:"";position:absolute;right:0;bottom:0;width:38px;height:3px;
+  border-radius:2px;background:linear-gradient(90deg,var(--gold-600),var(--gold-500));
+}
+
+/* ===== الشبكة والإحصائيات ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:var(--sp-3);margin-bottom:var(--sp-4)}
+.stat{
+  background:linear-gradient(180deg,var(--surface),var(--surface-2));
+  border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:18px 20px;text-align:right;box-shadow:var(--sh-2);
+  position:relative;overflow:hidden;animation:riseIn .35s ease backwards;
+  transition:box-shadow .25s ease,transform .25s ease;
+}
+.stat:hover{box-shadow:var(--sh-3);transform:translateY(-2px)}
+.stat::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:4px;
+  background:linear-gradient(90deg,var(--gold-600),var(--gold-500) 40%,transparent);
+}
+.stat b{
+  font-family:var(--font-display);font-size:2rem;line-height:1.1;
+  color:var(--brand-700);display:block;margin-bottom:4px;font-weight:800;
+}
+html[data-theme="dark"] .stat b{color:#e9d9b3}
+.stat span{color:var(--ink-500);font-size:.82rem;font-weight:500;letter-spacing:.2px}
+
+/* ===== النماذج ===== */
+label{display:block;font-weight:600;margin:12px 0 6px;font-size:.83rem;color:var(--ink-700);letter-spacing:.1px}
+input,select,textarea{
+  width:100%;padding:10px 13px;border:1px solid var(--line);border-radius:10px;
+  background:var(--surface);color:var(--ink-900);
+  transition:border-color .18s,box-shadow .18s;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--gold-600);box-shadow:0 0 0 3px rgba(184,137,74,.14);outline:none;
+}
 textarea{resize:vertical;min-height:90px}
 
-.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:var(--r);background:var(--sf)}
-table{width:100%;border-collapse:collapse;min-width:480px}
-th{background:var(--sub);color:var(--mu);text-align:right;padding:10px 14px;font-size:.8rem;font-weight:700}
-td{padding:10px 14px;border-top:1px solid var(--bd);font-size:.9rem}
-.st{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.75rem;font-weight:600;background:#e0f2fe;color:#0369a1}
-.st.pending,.st.sent{background:#fef3c7;color:#b45309}.st.approved,.st.reviewed{background:#d1fae5;color:#047857}.st.needs_revision{background:#fee2e2;color:#b91c1c}
-.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
-.mu{color:var(--mu);font-size:.85rem}
-.msg{border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:10px;background:var(--sf);cursor:pointer;transition:all .18s;box-shadow:0 3px 0 #00000012;transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
-.msg:hover,.msg.on{border-color:var(--pri);box-shadow:0 6px 0 #1f2a4433,0 14px 28px #161f3620}
-.msg .pv{color:var(--mu);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.box{background:var(--sub);padding:12px;border-radius:8px;margin:10px 0}
-.reply{border-right:3px solid var(--ac);padding-right:12px;margin-top:12px}
-.warn{background:#fef3c7;color:#92400e;padding:10px 12px;border-radius:8px;font-size:.85rem;margin:10px 0}
-.empty{padding:28px;text-align:center;color:var(--mu)}
+/* ===== الجداول ===== */
+.tw{
+  overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-lg);
+  background:var(--surface);box-shadow:var(--sh-1);
+}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:480px}
+th{
+  background:var(--surface-2);color:var(--ink-500);text-align:right;
+  padding:12px 16px;font-size:.78rem;font-weight:600;
+  letter-spacing:.4px;border-bottom:1px solid var(--line);
+}
+td{
+  padding:13px 16px;border-bottom:1px solid var(--line);
+  font-size:.9rem;color:var(--ink-700);
+}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:var(--surface-2)}
 
-/* واجهة الدردشة الحية بين المدير وجميع المكاتب */
-.chat-layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:14px;align-items:stretch}
+/* ===== الشارات ===== */
+.st{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 10px;border-radius:999px;
+  font-size:.74rem;font-weight:600;
+  background:#eef2f7;color:#475569;border:1px solid transparent;
+}
+.st.pending,.st.sent{background:#fdf3e1;color:#a2660f;border-color:#f4dfb8}
+.st.approved,.st.reviewed{background:#e3f5ee;color:#0b7a5a;border-color:#c4ead9}
+.st.needs_revision{background:#fbe7e7;color:#b03030;border-color:#f2c9c9}
+
+/* ===== عناصر مساعدة ===== */
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.mu{color:var(--ink-500);font-size:.85rem}
+.msg{
+  border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;
+  margin-bottom:10px;background:var(--surface);cursor:pointer;
+  transition:border-color .18s,box-shadow .18s,transform .18s;
+  box-shadow:var(--sh-1);
+}
+.msg:hover,.msg.on{border-color:var(--gold-600);box-shadow:var(--sh-2),0 0 0 3px rgba(184,137,74,.10)}
+.msg .pv{color:var(--ink-500);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.box{background:var(--surface-2);padding:14px;border-radius:var(--r-md);margin:10px 0;border:1px solid var(--line)}
+.reply{border-right:3px solid var(--gold-500);padding-right:12px;margin-top:12px}
+.warn{background:#fdf3e1;color:#92400e;padding:11px 13px;border-radius:var(--r-md);font-size:.85rem;margin:10px 0;border:1px solid #f4dfb8}
+.empty{padding:36px 24px;text-align:center;color:var(--ink-500);font-size:.95rem}
+
+/* ===== الدردشة ===== */
+.chat-layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:var(--sp-3);align-items:stretch}
 .office-list{display:flex;flex-direction:column;gap:8px;max-height:460px;overflow-y:auto;padding-left:2px}
 .office-btn{
   display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;
-  padding:10px 13px;border-radius:10px;border:1px solid var(--bd);
-  background:linear-gradient(180deg,var(--sf),var(--sub));cursor:pointer;text-align:right;font-weight:600;
-  box-shadow:0 4px 0 #00000016;transform:translateY(-1px);transition:all .14s;min-height:44px;font-size:.88rem
+  padding:10px 13px;border-radius:10px;border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--surface),var(--surface-2));cursor:pointer;
+  text-align:right;font-weight:600;box-shadow:var(--sh-1);
+  transition:border-color .15s,box-shadow .15s,transform .15s,background .15s;
+  min-height:44px;font-size:.88rem;color:var(--ink-900);
 }
-.office-btn:hover{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 6px 0 #00000020,0 10px 18px #00000014}
-.office-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #00000016}
+.office-btn:hover{border-color:var(--gold-600);box-shadow:var(--sh-2);transform:translateY(-1px)}
+.office-btn:active{transform:translateY(0)}
 .office-btn.active{
-  background:linear-gradient(180deg,var(--pri2),var(--pri));color:#fff;border-color:var(--pri);
-  box-shadow:0 4px 0 #0d1322,0 8px 16px #161f362e
+  background:linear-gradient(180deg,var(--brand-600),var(--brand-700));
+  color:#fff;border-color:var(--brand-700);box-shadow:var(--sh-2),var(--sh-gold);
 }
 .chat-panel{display:flex;flex-direction:column;min-height:450px}
-.chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--bd);margin-bottom:12px}
-.chat-feed{flex:1;max-height:390px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:6px 2px 12px}
-.bubble{max-width:82%;padding:10px 14px;border-radius:14px;background:var(--sub);border:1px solid var(--bd);box-shadow:0 3px 0 #00000012;word-break:break-word}
-.bubble.mine{align-self:flex-start;background:linear-gradient(180deg,var(--pri2),var(--pri));color:#fff;border-color:var(--pri);box-shadow:0 3px 0 #0d1322}
-.bubble .meta{display:flex;justify-content:space-between;gap:10px;font-size:.74rem;opacity:.82;margin-bottom:4px}
+.chat-head{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px;
+}
+.chat-feed{
+  flex:1;max-height:390px;overflow-y:auto;
+  display:flex;flex-direction:column;gap:10px;padding:6px 2px 12px;
+}
+.bubble{
+  max-width:82%;padding:11px 15px;
+  border-radius:16px 16px 16px 4px;
+  background:var(--surface-2);border:1px solid var(--line);
+  box-shadow:var(--sh-1);word-break:break-word;
+}
+.bubble.mine{
+  align-self:flex-start;
+  border-radius:16px 16px 4px 16px;
+  background:linear-gradient(180deg,var(--brand-600),var(--brand-700));
+  color:#fff;border-color:var(--brand-700);box-shadow:var(--sh-2);
+}
+.bubble .meta{display:flex;justify-content:space-between;gap:10px;font-size:.72rem;opacity:.78;margin-bottom:4px}
 .bubble .txt{white-space:pre-wrap;font-size:.93rem}
-.chat-form{display:flex;gap:8px;align-items:flex-end;margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)}
-.chat-form textarea{min-height:46px;max-height:120px;flex:1;margin:0}
+.chat-form{display:flex;gap:8px;align-items:flex-end;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.chat-form textarea{min-height:46px;max-height:120px;flex:1;margin:0;border-radius:12px}
 
-.ov{position:fixed;inset:0;background:#0008;display:none;place-items:center;z-index:100;padding:12px;backdrop-filter:blur(5px)}
-.ov.open{display:grid;animation:fade .25s}
-.modal{background:var(--sf);border-radius:14px;padding:24px;max-width:460px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 28px 70px #0005,0 8px 18px #161f3645;transform-style:preserve-3d}
-.ov.open .modal{animation:modal3d .38s cubic-bezier(.16,.85,.32,1.2)}
-.modal h2{font-family:'Cairo',serif;color:var(--tx);margin-bottom:8px;font-size:1.35rem}
-.acts{display:flex;gap:8px;margin-top:16px}.acts .btn{flex:1}
-.toast{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--pri);color:#fff;padding:10px 20px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:200;box-shadow:0 4px 12px #0003}
+/* ===== المودال ===== */
+.ov{position:fixed;inset:0;background:rgba(11,18,32,.60);display:none;place-items:center;z-index:100;padding:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ov.open{display:grid;animation:fade .22s}
+.modal{
+  background:var(--surface);border-radius:var(--r-xl);padding:26px;
+  max-width:480px;width:100%;max-height:90vh;overflow-y:auto;
+  box-shadow:0 30px 70px rgba(0,0,0,.35),0 8px 18px rgba(15,20,32,.18);
+  border:1px solid var(--line);
+}
+.ov.open .modal{animation:modalIn .32s cubic-bezier(.16,.85,.32,1.2)}
+.modal h2{font-family:var(--font-display);color:var(--ink-900);margin-bottom:12px;font-size:1.3rem;font-weight:700}
+.acts{display:flex;gap:8px;margin-top:18px}
+.acts .btn{flex:1}
+
+/* ===== التوست ===== */
+.toast{
+  position:fixed;bottom:calc(76px + env(safe-area-inset-bottom,0px));left:50%;
+  transform:translateX(-50%);background:var(--brand-700);color:#fff;
+  padding:11px 20px;border-radius:var(--r-md);opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s;z-index:200;
+  box-shadow:var(--sh-3);font-weight:600;max-width:calc(100% - 24px);
+}
 .toast.show{opacity:1}
-.bar{height:8px;background:var(--sub);border-radius:6px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--ac);transform-origin:right;animation:grow 1s .15s ease backwards}
-.hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#161f36,#2a3658);color:#fff;border:1px solid #b08d5770;box-shadow:0 10px 30px #161f3640}
-.hero h2{font-family:'Cairo',serif;font-size:1.45rem;border:0;margin-bottom:4px}
-@keyframes up2{from{opacity:0;transform:translateY(8px)}}
-@keyframes modal3d{from{opacity:0;transform:perspective(800px) translateY(24px) rotateX(-10deg) scale(.94)}to{opacity:1;transform:perspective(800px) translateY(0) rotateX(0) scale(1)}}
-@keyframes fade{from{opacity:0}}
-@keyframes grow{from{transform:scaleX(0)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;transform:none!important}}
 
+/* ===== شريط التقدم ===== */
+.bar{height:8px;background:var(--surface-2);border-radius:6px;overflow:hidden;margin-top:8px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-600),var(--gold-500));transform-origin:right;animation:grow 1s .15s ease backwards;border-radius:6px}
+
+/* ===== الهيرو ===== */
+.hero{
+  display:flex;gap:22px;align-items:center;flex-wrap:wrap;
+  background:
+    radial-gradient(400px 200px at 90% 0%,rgba(201,169,110,.18),transparent 70%),
+    linear-gradient(135deg,var(--brand-900),var(--brand-700));
+  color:#fff;border:1px solid rgba(201,169,110,.30);
+  border-radius:var(--r-xl);box-shadow:var(--sh-3);padding:28px 30px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;top:0;left:20%;right:20%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold-500),transparent);
+  opacity:.85;
+}
+.hero h2{font-family:var(--font-display);font-size:1.5rem;border:0;margin-bottom:6px;color:#f6e7c6;padding:0}
+.hero h2::after{display:none}
+.hero p,.hero div{color:#d9d3c6;font-size:.95rem}
+
+/* ===== فلاتر وبحث ===== */
 .filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .filters input,.filters select{width:auto;min-width:150px}
-.unread-dot{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#c9a96e;color:#161f36;font-size:.72rem;font-weight:700}
-.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.task-card.overdue{border-right:3px solid var(--no)}
-.quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
-.quick-action{
-  min-height:96px;text-align:center;border:1px solid var(--bd);border-radius:var(--r);
-  background:linear-gradient(180deg,var(--sf),var(--sub));cursor:pointer;padding:12px;
-  transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
-  box-shadow:0 5px 0 #00000018,0 10px 18px #161f3614,inset 0 1px 0 #ffffff66;
-  transform:translateY(-2px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px
+.unread-dot{
+  display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;
+  border-radius:9px;background:var(--gold-500);color:var(--brand-900);
+  font-size:.72rem;font-weight:800;
 }
-.quick-action:hover{border-color:var(--ac);transform:translateY(-4px);box-shadow:0 7px 0 #00000022,0 14px 24px #161f3622,inset 0 1px 0 #ffffff88}
-.quick-action:active{transform:translateY(2px) scale(.985);box-shadow:0 1px 0 #00000018}
-.quick-action b{display:block;font-size:1.55rem;line-height:1.2}
-.quick-action span{color:var(--mu);font-size:.85rem;font-weight:600}
-.deadline-callout{border-inline-start:4px solid var(--ac);background:var(--sub);padding:12px 14px;border-radius:6px;margin-bottom:14px}
-.deadline-callout.danger{border-inline-start-color:var(--no)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ===== مهام وإجراءات ===== */
+.task-card.overdue{border-right:4px solid var(--no)}
+.quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);margin-bottom:var(--sp-3)}
+.quick-action{
+  min-height:96px;text-align:center;border:1px solid var(--line);border-radius:var(--r-lg);
+  background:linear-gradient(180deg,var(--surface),var(--surface-2));cursor:pointer;padding:14px;
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+  box-shadow:var(--sh-1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  color:var(--ink-900);font-weight:600;
+}
+.quick-action:hover{border-color:var(--gold-600);transform:translateY(-2px);box-shadow:var(--sh-2)}
+.quick-action:active{transform:translateY(0);box-shadow:var(--sh-1)}
+.quick-action b{display:block;font-size:1.65rem;line-height:1.2}
+.quick-action span{color:var(--ink-500);font-size:.85rem;font-weight:600}
+
+.deadline-callout{
+  border-inline-start:4px solid var(--gold-600);
+  background:var(--surface-2);padding:14px 16px;border-radius:var(--r-md);
+  margin-bottom:var(--sp-3);border:1px solid var(--line);border-inline-start-width:4px;
+}
+.deadline-callout.danger{border-inline-start-color:var(--no);background:#fdf3f3;border-color:#f4dfdf}
+html[data-theme="dark"] .deadline-callout.danger{background:#2a1a1a;border-color:#4a2a2a}
+
+/* ===== مساحة القسم ===== */
 .workspace-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .workspace-actions .quick-action{min-height:86px}
 .workspace-table td{vertical-align:top}
 .workspace-table details{min-width:170px}
-.workspace-table summary{cursor:pointer;color:var(--pri);font-weight:600}
-.workspace-table details div{padding-top:5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.workspace-table summary{cursor:pointer;color:var(--brand-700);font-weight:600}
+html[data-theme="dark"] .workspace-table summary{color:var(--gold-500)}
+.workspace-table details div{padding-top:5px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem}
 .workspace-table .done-row{opacity:.68}
-.free-submit{border-inline-start:4px solid var(--ac)}
-.workspace-intro{display:flex;align-items:center;gap:14px}
-.workspace-intro .workspace-mark{font-size:2rem}
-.attachment-box{border:1px dashed var(--ac);border-radius:8px;padding:12px;background:var(--sub);margin:10px 0}
+.free-submit{border-inline-start:4px solid var(--gold-600)}
+.workspace-intro{display:flex;align-items:center;gap:16px}
+.workspace-intro .workspace-mark{font-size:2.2rem}
+
+/* ===== المرفقات ===== */
+.attachment-box{border:1.5px dashed var(--gold-600);border-radius:var(--r-md);padding:14px;background:var(--surface-2);margin:12px 0}
 .attachment-box input[type=file]{border:0;padding:4px;background:transparent}
 .attachment-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
-.attachment-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--bd);border-radius:999px;padding:5px 9px;background:var(--sf);font-size:.78rem;max-width:100%}
-.file-drop-hint{color:var(--mu);font-size:.78rem}
+.attachment-chip{
+  display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);
+  border-radius:999px;padding:5px 11px;background:var(--surface);
+  font-size:.78rem;max-width:100%;color:var(--ink-700);text-decoration:none;
+  transition:border-color .15s,background .15s;
+}
+.attachment-chip:hover{border-color:var(--gold-600);background:var(--gold-100)}
+html[data-theme="dark"] .attachment-chip:hover{background:var(--surface-2)}
+.file-drop-hint{color:var(--ink-500);font-size:.78rem;margin-top:6px}
 
+/* ===== رسوم متحركة ===== */
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fade{from{opacity:0}}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;transform:none!important}}
+
+/* ===== استجابة ===== */
 @media(max-width:860px){
- .chat-layout{grid-template-columns:1fr}
- .office-list{flex-direction:row;overflow-x:auto;padding-bottom:4px;max-height:none}
- .office-btn{min-width:165px;flex-shrink:0}
+  .chat-layout{grid-template-columns:1fr}
+  .office-list{flex-direction:row;overflow-x:auto;padding-bottom:4px;max-height:none}
+  .office-btn{min-width:165px;flex-shrink:0}
 }
 @media(max-width:760px){
- .side{top:auto;left:0;right:0;width:auto;height:auto;flex-direction:row;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid #ffffff26}
- .logo,.who{display:none}.nav{display:flex;width:100%;overflow-x:auto}
- .nav button{flex-direction:column;gap:0;margin:0 2px;padding:6px 10px;font-size:.7rem;border-right:0;border-top:3px solid transparent;min-width:66px;justify-content:center;box-shadow:none}
- .nav button.on{border-top-color:var(--ac)}
- .main{margin-right:0;padding:16px 14px 90px}
- .top h1{flex:1 1 100%;font-size:1.35rem}
- .sp{width:100%;margin:0}.sp .btn{flex:1}
- .filters>*{flex:1 1 calc(50% - 8px);min-width:0!important;width:100%!important}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .toast{bottom:calc(68px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 24px);text-align:center}
- .modal{padding:18px;max-height:82vh}
- .acts{position:sticky;bottom:-18px;background:var(--sf);padding-top:10px}
- .workspace-actions{grid-template-columns:repeat(2,minmax(1fr))}
+  .side{
+    top:auto;left:0;right:0;width:auto;height:auto;flex-direction:row;
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));
+    border-top:1px solid rgba(255,255,255,.10);border-left:0;
+  }
+  .side::after{display:none}
+  .logo,.who{display:none}
+  .nav{display:flex;width:100%;overflow-x:auto}
+  .nav button{
+    flex-direction:column;gap:0;margin:0 2px;padding:6px 10px;font-size:.7rem;
+    border:1px solid transparent;border-top:3px solid transparent;
+    min-width:66px;justify-content:center;box-shadow:none;
+  }
+  .nav button.on{border-top-color:var(--gold-500);border-color:transparent;border-top-color:var(--gold-500)}
+  .main{margin-right:0;padding:16px 14px 90px}
+  .top h1{flex:1 1 100%;font-size:1.35rem}
+  .sp{width:100%;margin:0}
+  .sp .btn{flex:1}
+  .filters>*{flex:1 1 calc(50% - 8px);min-width:0!important;width:100%!important}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toast{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+  .modal{padding:20px;max-height:82vh}
+  .acts{position:sticky;bottom:-20px;background:var(--surface);padding-top:10px;padding-bottom:4px}
+  .workspace-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{padding:22px 20px}
+  .hero h2{font-size:1.25rem}
 }
-@media(max-width:420px){.grid{grid-template-columns:1fr}.quick-actions{grid-template-columns:1fr}.quick-action{min-height:76px}}
-@media print{.side,.sp,.btn,.acts,.chat-form{display:none!important}.main{margin:0;padding:0}}
+@media(max-width:420px){
+  .grid{grid-template-columns:1fr}
+  .quick-actions{grid-template-columns:1fr}
+  .quick-action{min-height:76px}
+}
+@media print{
+  .side,.sp,.btn,.acts,.chat-form{display:none!important}
+  .main{margin:0;padding:0}
+  body{background:#fff!important;color:#000!important}
+  .card,.stat,.hero{box-shadow:none!important;border:1px solid #ccc!important;background:#fff!important;color:#000!important}
+}
 </style>
 </head>
 <body>
@@ -418,7 +692,7 @@ function attachmentMarkup(items){
  if(!items?.length)return '';
  return `<div class="attachment-list">${items.map(a=>`<a class="attachment-chip" href="${esc(a.data)}" download="${esc(a.name)}" title="تنزيل ${esc(a.name)}">${fileIcon(a.name)} ${esc(a.name)} ⬇️</a>`).join('')}</div>`;
 }
-function toast(m,type){const e=$('#toast');e.textContent=m;e.style.background=type==='e'?'var(--no)':type==='s'?'var(--ok)':'var(--pri)';e.classList.add('show');$('#liveStatus').textContent=m;clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2600)}
+function toast(m,type){const e=$('#toast');e.textContent=m;e.style.background=type==='e'?'var(--no)':type==='s'?'var(--ok)':'var(--brand-700)';e.classList.add('show');$('#liveStatus').textContent=m;clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2600)}
 function modal(h){modal.prev=document.activeElement;$('#modal').setAttribute('role','dialog');$('#modal').setAttribute('aria-modal','true');$('#modal').innerHTML=h;$('#ov').classList.add('open');requestAnimationFrame(()=>{$('#modal input:not([type="hidden"]),#modal textarea,#modal select,#modal button')?.focus()})}
 function closeModal(){const el=modal.prev;modal.taskKey=null;$('#ov').classList.remove('open');if(el&&typeof el.focus==='function')el.focus()}
 $('#ov').onclick=e=>{if(e.target.id==='ov')closeModal()};
@@ -469,18 +743,6 @@ $('#authBtn').onclick=()=>user?logout():location.href='index.html';
 
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function notify(){if(!stu())return;const n=DB.tasks.filter(t=>t.sid===stu().id&&t.seen===false&&(t.status==='approved'||t.status==='needs_revision'));if(n.length){n.forEach(t=>t.seen=true);save();toast('🔔 تم تقييم '+n.length+' من مهامك','s')}}
-
-document.addEventListener('pointermove',e=>{
-  if(RM())return;
-  const c=e.target.closest?.('.card,.stat,.msg');
-  if(!c||c.classList.contains('hero'))return;
-  const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  c.style.setProperty('--tilt-y',(x*6).toFixed(2)+'deg');c.style.setProperty('--tilt-x',(-y*6).toFixed(2)+'deg');
-});
-document.addEventListener('pointerout',e=>{
-  const c=e.target.closest?.('.card,.stat,.msg');
-  if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--tilt-x','0deg');c.style.setProperty('--tilt-y','0deg')}
-});
 
 const guest=()=>`<div class="card empty">سجّل الدخول للمتابعة<br><br><button class="btn g" onclick="location.href='index.html'">تسجيل الدخول</button></div>`;
 const stat=(n,l)=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`;
@@ -576,7 +838,7 @@ function vChat(){
     sidebar=`<div class="card" style="margin-bottom:0">
       <h2>محادثات المدير</h2>
       <div class="office-list">${officeBtns}</div>
-      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)">
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
         <b style="font-size:.86rem">مراقبة محادثة بين قسمين:</b>
         <label for="chat-a">الطرف الأول</label>
         <select id="chat-a" onchange="setAdminChatPair(this.value,document.getElementById('chat-b').value)">${ALL_ENTITIES.map(x=>`<option ${x===a?'selected':''}>${esc(x)}</option>`).join('')}</select>
@@ -612,7 +874,7 @@ function vChat(){
   const canSend=!isT()||(a===DIRECTOR||b===DIRECTOR);
 
   return `<div class="card hero"><div style="flex:1">
-    <h2 style="color:#fff;border:0;margin:0">💬 الدردشة الحية — ${esc(a)} ↔ ${esc(b)}</h2>
+    <h2 style="color:#f6e7c6;border:0;margin:0">💬 الدردشة الحية — ${esc(a)} ↔ ${esc(b)}</h2>
     <p>تواصل فوري ومباشر بين المدير وجميع الأقسام، وبين الأقسام وبعضها لتنسيق العمل اليومي.</p>
   </div></div>
   <div class="chat-layout">
@@ -626,7 +888,7 @@ function vChat(){
       ${canSend?`<div class="chat-form">
         <textarea id="chatInput" placeholder="اكتب رسالتك هنا..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLiveChat()}"></textarea>
         <button class="btn g" onclick="sendLiveChat()">إرسال ➤</button>
-      </div>`:`<div class="mu" style="padding-top:8px;border-top:1px solid var(--bd)">وضع المراقبة: اختر «المدير» كأحد الطرفين للمشاركة في المحادثة.</div>`}
+      </div>`:`<div class="mu" style="padding-top:8px;border-top:1px solid var(--line)">وضع المراقبة: اختر «المدير» كأحد الطرفين للمشاركة في المحادثة.</div>`}
     </div>
   </div>`;
 }
@@ -684,7 +946,7 @@ function vWorkspace(){
   const stage=(r.data||{}).status||(r.data||{}).stage||(r.data||{}).priority||'—';
   return`<tr class="${r.done?'done-row':''}"><td><b>${esc(r.title)}</b><div class="mu">${type?.icon||'📌'} ${esc(type?.label||r.kind)}</div></td><td><details><summary>عرض البيانات (${entries.length})</summary>${entries.map(([key,value])=>{const field=type?.fields.find(f=>f[0]===key);return`<div><b>${esc(field?.[1]||key)}:</b> ${esc(value)}</div>`}).join('')}${r.attachments?.length?attachmentMarkup(r.attachments):''}</details></td><td><span class="st ${r.done?'approved':'pending'}">${r.done?'مكتمل':esc(stage)}</span></td><td>${new Date(r.updatedAt||r.createdAt||Date.now()).toLocaleDateString('ar-JO')}</td><td><div class="row"><button class="btn o sm" onclick="workspaceForm('${r.id}','${r.kind}')">تعديل</button><button class="btn sm" onclick="toggleWorkspaceDone('${r.id}')">${r.done?'إعادة للمتابعة':'مكتمل ✓'}</button><button class="btn d sm" onclick="confirmWorkspaceDelete('${r.id}')">حذف</button></div></td></tr>`;
  }).join('')}</tbody></table></div></div>`:'<div class="card empty">لا توجد سجلات بعد. ابدأ بأحد الإجراءات السريعة أعلاه.</div>';
- return`<section class="card hero workspace-intro"><div class="workspace-mark">🏛️</div><div><h2 style="color:#fff;border:0;margin:0">مساحة ${esc(d)}</h2><p>أدوات تطبيقية لتنظيم العمل والتعاون داخل القسم.</p></div></section>
+ return`<section class="card hero workspace-intro"><div class="workspace-mark">🏛️</div><div><h2 style="color:#f6e7c6;border:0;margin:0">مساحة ${esc(d)}</h2><p>أدوات تطبيقية لتنظيم العمل والتعاون داخل القسم.</p></div></section>
 <div class="grid">${stat(rows.length,'إجمالي السجلات')}${stat(rows.length-done,'قيد المتابعة')}${stat(done,'مكتملة')}</div>
 <section class="card"><h2>إجراءات القسم</h2>${actions}</section>${finance}${listing}
 <section class="card free-submit"><h2>✉️ إرسال عمل تطبيقي إلى المدير</h2><p class="mu">قدّم تقريراً أو خطة أو ملفاً تطبيقياً ليقوم المدير بمراجعته واعتماده.</p>
@@ -704,7 +966,7 @@ function broadcastAdmin(d,kind,title,v){
  const body=(m?['التاريخ: '+(v.date||'-'),'الحالة: '+(v.status||'-'),'الحضور: '+(v.attendees||'-'),'جدول الأعمال: '+(v.agenda||'-')]:['تاريخ القرار: '+(v.date||'-'),'المسؤول عن التنفيذ: '+(v.owner||'-'),'الحالة: '+(v.status||'-'),'التفاصيل: '+(v.notes||'-')]).join('\n');
  DEPTS.filter(x=>x!==d).forEach(x=>sendRaw(x,m?'request':'report','important',(m?'دعوة اجتماع: ':'قرار إداري: ')+title,body));
 }
-function boardH(){const rows=(DB.workspaces?.['الإدارة العامة']||[]).filter(r=>r.kind==='decision'||r.kind==='meeting').slice().reverse().slice(0,5);if(!rows.length)return '';return`<div class="card"><h2>📌 قرارات واجتماعات الإدارة العامة</h2>${rows.map(r=>{const d=r.data||{},m=r.kind==='meeting';return`<div style="padding:8px 0;border-bottom:1px solid var(--bd)"><div class="row"><b>${m?'🗓️':'⚖️'} ${esc(r.title)}</b><span class="st ${r.done?'approved':'pending'}">${esc(d.status||(m?'اجتماع':'قرار'))}</span></div><div class="mu">${m?'اجتماع':'قرار إداري'}${d.date?' · '+esc(d.date):''}</div></div>`}).join('')}</div>`}
+function boardH(){const rows=(DB.workspaces?.['الإدارة العامة']||[]).filter(r=>r.kind==='decision'||r.kind==='meeting').slice().reverse().slice(0,5);if(!rows.length)return '';return`<div class="card"><h2>📌 قرارات واجتماعات الإدارة العامة</h2>${rows.map(r=>{const d=r.data||{},m=r.kind==='meeting';return`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="row"><b>${m?'🗓️':'⚖️'} ${esc(r.title)}</b><span class="st ${r.done?'approved':'pending'}">${esc(d.status||(m?'اجتماع':'قرار'))}</span></div><div class="mu">${m?'اجتماع':'قرار إداري'}${d.date?' · '+esc(d.date):''}</div></div>`}).join('')}</div>`}
 function vLedger(){const L=DB.led||[],s=t=>r2(L.filter(x=>x.t===t).reduce((a,x)=>a+x.a,0)),i=s('in'),o=s('out');
 return`<div class="grid">${stat(i+' د.أ','الإيرادات')}${stat(o+' د.أ','المصروفات')}${stat(r2(i-o)+' د.أ',i>=o?'صافي الفائض':'صافي العجز')}${stat(DB.company.budget+' د.أ','ميزانية الشركة')}</div><div class="card"><h2>دفتر الحسابات</h2><div class="tw"><table><thead><tr><th>التاريخ</th><th>البند</th><th>النوع</th><th>المبلغ</th></tr></thead><tbody>${L.slice().reverse().map(x=>`<tr><td>${new Date(x.at).toLocaleDateString('ar')}</td><td>${esc(x.n)}</td><td>${x.t==='in'?'إيراد':'مصروف'}</td><td style="color:var(--${x.t==='in'?'ok':'no'})">${x.t==='in'?'+':'-'}${x.a}</td></tr>`).join('')||'<tr><td colspan=4 class=empty>لا قيود بعد</td></tr>'}</tbody></table></div></div>`}
 function annH(){const a=(DB.ann||[]).slice(-3).reverse();return a.length?`<div class="card"><h2>📢 إعلانات</h2>${a.map(x=>`<div class="row" style="padding:5px 0"><span>${esc(x.t)}</span>${isT()?`<button class="btn d sm" onclick="delAnn('${x.id}')">حذف</button>`:`<span class="mu">${new Date(x.at).toLocaleDateString('ar')}</span>`}</div>`).join('')}</div>`:''}
@@ -743,9 +1005,9 @@ function vDash(){
   const quick=isT()
     ? `<div class="quick-actions"><button class="quick-action" onclick="go('admin')"><b>🎓</b><span>مراجعة المهام</span></button><button class="quick-action" onclick="go('chat')"><b>💬</b><span>دردشة المكاتب</span></button><button class="quick-action" onclick="go('inbox')"><b>✉️</b><span>تقارير الأقسام</span></button></div>`
     : `<div class="quick-actions"><button class="quick-action" onclick="go('tasks')"><b>📋</b><span>مهامي</span></button><button class="quick-action" onclick="go('chat')"><b>💬</b><span>الدردشة الحية</span></button><button class="quick-action" onclick="msgForm()"><b>📤</b><span>رفع تقرير</span></button></div>`;
-  const hero=`<div class="card hero"><div style="flex:1"><h2 style="color:#fff;border:0;margin:0">${isT()?'أهلاً بك أيها المدير 👋':'أهلاً '+esc(stu().name)+' 👋'}</h2><div>${isT()?'تابع مهام الأقسام وتقاريرها وتواصل مباشرة مع كل مكتب عبر الدردشة الحية.':'بيئة عمل تطبيقية لقسم '+esc(dept())+' — نفّذ المهام، ارفع التقارير وتواصل مع المدير وبقية الأقسام.'}</div></div></div>`;
+  const hero=`<div class="card hero"><div style="flex:1"><h2 style="color:#f6e7c6;border:0;margin:0">${isT()?'أهلاً بك أيها المدير 👋':'أهلاً '+esc(stu().name)+' 👋'}</h2><div>${isT()?'تابع مهام الأقسام وتقاريرها وتواصل مباشرة مع كل مكتب عبر الدردشة الحية.':'بيئة عمل تطبيقية لقسم '+esc(dept())+' — نفّذ المهام، ارفع التقارير وتواصل مع المدير وبقية الأقسام.'}</div></div></div>`;
   return`${hero}${annH()}${boardH()}${filters}${deadline}<div class="grid">${st}</div>${quick}
-<div class="card"><h2>آخر التقارير والمراسلات</h2>${rec.length?rec.map(m=>`<div style="padding:8px 0;border-bottom:1px solid var(--bd)"><b>${esc(m.subject)}</b> <span class="mu">من ${esc(m.from)} إلى ${esc(m.to)}</span></div>`).join(''):'<div class="empty">لا يوجد نشاط بعد</div>'}</div>`}
+<div class="card"><h2>آخر التقارير والمراسلات</h2>${rec.length?rec.map(m=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(m.subject)}</b> <span class="mu">من ${esc(m.from)} إلى ${esc(m.to)}</span></div>`).join(''):'<div class="empty">لا يوجد نشاط بعد</div>'}</div>`}
 
 function vTasks(){
   if(!stu())return guest();
@@ -856,9 +1118,9 @@ function vReports(){
   const s=stu(),ts=DB.tasks.filter(t=>t.sid===s.id),n=x=>ts.filter(t=>t.status===x).length;
   const scores=ts.map(t=>+t.score).filter(v=>v>=0&&v<=100);
   const avg=scores.length?Math.round(scores.reduce((a,v)=>a+v,0)/scores.length):0;
-  const states=[['approved','معتمدة','#059669'],['pending','قيد المراجعة','#d97706'],['needs_revision','تحتاج مراجعة','#dc2626']];
+  const states=[['approved','معتمدة','#0f9d76'],['pending','قيد المراجعة','#d98a1a'],['needs_revision','تحتاج مراجعة','#d94848']];
   const max=Math.max(1,...states.map(x=>n(x[0])));
-  const chart=`<div class="card"><h2>مؤشر الأداء التطبيقي</h2><div style="display:flex;align-items:flex-end;gap:10px;height:150px;padding:18px 12px 8px;border-bottom:1px solid var(--bd)">${states.map(x=>`<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%"><i style="height:${Math.max(4,n(x[0])/max*100)}%;background:${x[2]};width:min(42px,70%);border-radius:5px 5px 0 0;display:block"></i><b>${n(x[0])}</b><span style="font-size:.78rem;color:var(--mu)">${x[1]}</span></div>`).join('')}</div><div class="row" style="margin-top:10px"><span class="mu">متوسط التقييم</span><b>${avg} / 100</b></div></div>`;
+  const chart=`<div class="card"><h2>مؤشر الأداء التطبيقي</h2><div style="display:flex;align-items:flex-end;gap:10px;height:150px;padding:18px 12px 8px;border-bottom:1px solid var(--line)">${states.map(x=>`<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%"><i style="height:${Math.max(4,n(x[0])/max*100)}%;background:${x[2]};width:min(42px,70%);border-radius:5px 5px 0 0;display:block"></i><b>${n(x[0])}</b><span style="font-size:.78rem;color:var(--ink-500)">${x[1]}</span></div>`).join('')}</div><div class="row" style="margin-top:10px"><span class="mu">متوسط التقييم</span><b>${avg} / 100</b></div></div>`;
   return`<div class="grid">${stat(n('approved'),'معتمدة')}${stat(n('pending'),'قيد المراجعة')}${stat(n('needs_revision'),'تحتاج مراجعة')}${stat(ts.length,'إجمالي المهام')}</div>${chart}
 <div class="card"><h2>سجل المهام</h2><div class="tw"><table><thead><tr><th>المهمة</th><th>الحالة</th><th>ملاحظة المدير</th></tr></thead><tbody>
 ${ts.map(t=>`<tr><td>${esc(tdef(t.dept,t.key)?.t||t.title||t.key)}${t.attachments?.length?`<div class="attachment-list">${attachmentMarkup(t.attachments)}</div>`:''}</td><td><span class="st ${t.status}">${ST[t.status]}</span></td><td>${esc(t.feedback)||'-'}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">لا توجد مهام بعد</td></tr>'}</tbody></table></div></div>`}
@@ -869,7 +1131,7 @@ function vAdmin(){
   return`<div class="card"><div class="row" style="align-items:center"><h2 style="margin:0">مراجعة المهام المرسلة (${pend.length})</h2>${pend.length?`<div class="row" style="margin:0"><button class="btn sm" onclick="confirmGradeAll('approved')">اعتماد الكل</button><button class="btn o sm" onclick="confirmGradeAll('needs_revision')">إعادة الكل للمراجعة</button></div>`:''}</div>${pend.map(t=>{const s=DB.students.find(x=>x.id===t.sid);
   const externalAttachment=/^https?:\/\//i.test(t.attachment||'')?`<p><a href="${esc(t.attachment)}" target="_blank" rel="noopener noreferrer">🔗 فتح المرفق الخارجي</a></p>`:'';
   const localAttachments=t.attachments?.length?`<div class="attachment-box"><b>مرفقات العمل</b>${attachmentMarkup(t.attachments)}</div>`:'';
-  return`<div class="card" style="border-color:var(--ac)"><b>${esc(tdef(t.dept,t.key)?.t||t.title||t.key)}</b>${t.workType?` <span class="mu">— ${esc(t.workType)}</span>`:''} — ${esc(s?.name||'؟')} <span class="mu">(${esc(t.dept)})</span>
+  return`<div class="card" style="border-color:var(--gold-600)"><b>${esc(tdef(t.dept,t.key)?.t||t.title||t.key)}</b>${t.workType?` <span class="mu">— ${esc(t.workType)}</span>`:''} — ${esc(s?.name||'؟')} <span class="mu">(${esc(t.dept)})</span>
 <div class="box">${Object.entries(t.data||{}).map(([k,v])=>`<b>${esc(k)}:</b> ${esc(v)}`).join('<br>')}${externalAttachment}${localAttachments}</div>
 <div class="row"><input id="sc-${t.id}" type="number" min="0" max="100" placeholder="التقييم (0-100)" style="width:120px"><input id="fb-${t.id}" placeholder="ملاحظات المدير (اختياري)" style="flex:1;min-width:160px"><button class="btn sm" onclick="grade('${t.id}','approved')">اعتماد</button><button class="btn o sm" onclick="grade('${t.id}','needs_revision')">تحتاج مراجعة</button></div></div>`}).join('')||'<div class="empty">لا توجد مهام بانتظار المراجعة</div>'}</div>
 <div class="card"><h2>أعضاء المكاتب</h2><div class="filters"><select onchange="adDept=this.value;acls='';render()"><option value="">كل الأقسام</option>${DEPTS.map(d=>`<option ${d===adDept?'selected':''}>${d}</option>`).join('')}</select><select onchange="acls=this.value;render()"><option value="">كل الشعب</option>${[...new Set(DB.students.filter(s=>!adDept||s.dept===adDept).map(s=>s.cls).filter(Boolean))].map(c=>`<option ${c===acls?'selected':''}>${esc(c)}</option>`).join('')}</select></div><div class="tw"><table><thead><tr><th>الاسم</th><th>الشعبة</th><th>القسم</th><th>المعتمدة</th><th></th></tr></thead><tbody>
