@@ -92,6 +92,7 @@ h1,h2,h3,.logo b,.stat b{font-family:var(--font-display)}
 .btn:active{transform:translateY(1px);
   box-shadow:inset 0 2px 6px rgba(0,0,0,.35),0 0 0 #0b1220}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none}
+.btn svg{width:16px;height:16px;flex-shrink:0}
 .btn.g{
   background:linear-gradient(180deg,var(--gold-500),var(--gold-600));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px rgba(184,137,74,.34),0 2px 0 #6b4e28;
@@ -138,7 +139,7 @@ h1,h2,h3,.logo b,.stat b{font-family:var(--font-display)}
 }
 .logo small{color:rgba(255,255,255,.6);font-size:.75rem;display:block;margin-top:3px}
 .nav button{
-  display:flex;gap:10px;align-items:center;
+  display:flex;gap:12px;align-items:center;
   width:calc(100% - 16px);margin:3px 8px;
   background:transparent;border:1px solid transparent;
   border-radius:10px;color:rgba(255,255,255,.78);
@@ -153,10 +154,28 @@ h1,h2,h3,.logo b,.stat b{font-family:var(--font-display)}
   border:1px solid rgba(201,169,110,.35);
   box-shadow:inset 0 0 0 1px rgba(201,169,110,.15),var(--sh-gold);
 }
-.nav i{font-style:normal;width:22px;text-align:center;opacity:.9;font-size:1.05rem}
+.nav button svg{width:20px;height:20px;flex-shrink:0;opacity:.85;transition:opacity .18s}
+.nav button.on svg,.nav button:hover svg{opacity:1}
+.nav .nav-label{flex:1}
 .who{margin-top:auto;padding:14px 20px;border-top:1px solid rgba(201,169,110,.20);font-size:.85rem}
-.who b{color:#f2e4c4;font-weight:700}
-.who span{display:block;color:rgba(255,255,255,.6);font-size:.78rem;margin-top:2px}
+.who-row{display:flex;gap:10px;align-items:center}
+.who-text{flex:1;min-width:0}
+.who b{color:#f2e4c4;font-weight:700;display:block;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{display:block;color:rgba(255,255,255,.6);font-size:.78rem;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== Avatar ===== */
+.avatar{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;border-radius:50%;
+  font-weight:800;font-size:.9rem;color:#fff;
+  background:linear-gradient(135deg,var(--brand-600),var(--brand-700));
+  border:2px solid rgba(255,255,255,.15);
+  box-shadow:var(--sh-1);flex-shrink:0;
+  font-family:var(--font-display);letter-spacing:-.5px;
+}
+.avatar.gold{background:linear-gradient(135deg,var(--gold-500),var(--gold-600))}
+.avatar.sm{width:28px;height:28px;font-size:.78rem;border-width:1.5px}
+.avatar.lg{width:44px;height:44px;font-size:1.05rem}
 
 /* ===== التخطيط الرئيسي ===== */
 .main{margin-right:268px;padding:26px 32px 40px;max-width:1180px}
@@ -233,6 +252,7 @@ td{
 tr:last-child td{border-bottom:0}
 tbody tr{transition:background .15s}
 tbody tr:hover{background:var(--surface-2)}
+.td-user{display:flex;align-items:center;gap:10px}
 
 /* ===== الشارات ===== */
 .st{
@@ -256,10 +276,36 @@ tbody tr:hover{background:var(--surface-2)}
 }
 .msg:hover,.msg.on{border-color:var(--gold-600);box-shadow:var(--sh-2),0 0 0 3px rgba(184,137,74,.10)}
 .msg .pv{color:var(--ink-500);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.msg-subject{font-weight:700;color:var(--ink-900);margin:4px 0}
 .box{background:var(--surface-2);padding:14px;border-radius:var(--r-md);margin:10px 0;border:1px solid var(--line)}
 .reply{border-right:3px solid var(--gold-500);padding-right:12px;margin-top:12px}
 .warn{background:#fdf3e1;color:#92400e;padding:11px 13px;border-radius:var(--r-md);font-size:.85rem;margin:10px 0;border:1px solid #f4dfb8}
 .empty{padding:36px 24px;text-align:center;color:var(--ink-500);font-size:.95rem}
+
+/* ===== Empty State احترافي ===== */
+.empty-pro{
+  padding:48px 24px;text-align:center;
+  background:
+    radial-gradient(circle at center, rgba(201,169,110,.05), transparent 60%),
+    var(--surface-2);
+  border:1.5px dashed var(--line);border-radius:var(--r-lg);
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  margin-bottom:14px;
+}
+.empty-pro svg{
+  width:56px;height:56px;color:var(--gold-500);opacity:.7;
+  stroke-width:1.2;flex-shrink:0;
+}
+.empty-pro h3{
+  font-family:var(--font-display);font-size:1.05rem;
+  color:var(--ink-900);margin:0;font-weight:700;
+}
+.empty-pro p{
+  color:var(--ink-500);font-size:.9rem;max-width:340px;
+  margin:0;line-height:1.6;
+}
+.empty-pro .btn{margin-top:8px;padding:9px 22px}
 
 /* ===== الدردشة ===== */
 .chat-layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:var(--sp-3);align-items:stretch}
@@ -278,11 +324,15 @@ tbody tr:hover{background:var(--surface-2)}
   background:linear-gradient(180deg,var(--brand-600),var(--brand-700));
   color:#fff;border-color:var(--brand-700);box-shadow:var(--sh-2),var(--sh-gold);
 }
+.office-btn-inner{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.office-btn-inner svg{width:18px;height:18px;flex-shrink:0;opacity:.85}
+.office-btn .mu{color:inherit;opacity:.7;font-size:.75rem}
 .chat-panel{display:flex;flex-direction:column;min-height:450px}
 .chat-head{
   display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
   padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px;
 }
+.chat-head-main{display:flex;align-items:center;gap:10px}
 .chat-feed{
   flex:1;max-height:390px;overflow-y:auto;
   display:flex;flex-direction:column;gap:10px;padding:6px 2px 12px;
@@ -299,8 +349,10 @@ tbody tr:hover{background:var(--surface-2)}
   background:linear-gradient(180deg,var(--brand-600),var(--brand-700));
   color:#fff;border-color:var(--brand-700);box-shadow:var(--sh-2);
 }
-.bubble .meta{display:flex;justify-content:space-between;gap:10px;font-size:.72rem;opacity:.78;margin-bottom:4px}
+.bubble .meta{display:flex;justify-content:space-between;gap:10px;font-size:.72rem;opacity:.78;margin-bottom:6px;align-items:center}
+.bubble-meta-name{display:flex;align-items:center;gap:6px;font-weight:700}
 .bubble .txt{white-space:pre-wrap;font-size:.93rem}
+.bubble.mine .avatar{border-color:rgba(255,255,255,.3)}
 .chat-form{display:flex;gap:8px;align-items:flex-end;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .chat-form textarea{min-height:46px;max-height:120px;flex:1;margin:0;border-radius:12px}
 
@@ -350,6 +402,7 @@ tbody tr:hover{background:var(--surface-2)}
 .hero h2{font-family:var(--font-display);font-size:1.5rem;border:0;margin-bottom:6px;color:#f6e7c6;padding:0}
 .hero h2::after{display:none}
 .hero p,.hero div{color:#d9d3c6;font-size:.95rem}
+.hero-avatar{flex-shrink:0}
 
 /* ===== فلاتر وبحث ===== */
 .filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
@@ -373,7 +426,8 @@ tbody tr:hover{background:var(--surface-2)}
 }
 .quick-action:hover{border-color:var(--gold-600);transform:translateY(-2px);box-shadow:var(--sh-2)}
 .quick-action:active{transform:translateY(0);box-shadow:var(--sh-1)}
-.quick-action b{display:block;font-size:1.65rem;line-height:1.2}
+.quick-action svg{width:28px;height:28px;color:var(--gold-600);stroke-width:1.8}
+html[data-theme="dark"] .quick-action svg{color:var(--gold-500)}
 .quick-action span{color:var(--ink-500);font-size:.85rem;font-weight:600}
 
 .deadline-callout{
@@ -395,7 +449,12 @@ html[data-theme="dark"] .workspace-table summary{color:var(--gold-500)}
 .workspace-table .done-row{opacity:.68}
 .free-submit{border-inline-start:4px solid var(--gold-600)}
 .workspace-intro{display:flex;align-items:center;gap:16px}
-.workspace-intro .workspace-mark{font-size:2.2rem}
+.workspace-intro .workspace-mark{
+  font-size:2.2rem;width:60px;height:60px;border-radius:16px;
+  background:rgba(201,169,110,.15);display:grid;place-items:center;flex-shrink:0;
+  border:1px solid rgba(201,169,110,.3);
+}
+.workspace-intro .workspace-mark svg{width:32px;height:32px;color:var(--gold-500);stroke-width:1.5}
 
 /* ===== المرفقات ===== */
 .attachment-box{border:1.5px dashed var(--gold-600);border-radius:var(--r-md);padding:14px;background:var(--surface-2);margin:12px 0}
@@ -438,7 +497,9 @@ html[data-theme="dark"] .attachment-chip:hover{background:var(--surface-2)}
     border:1px solid transparent;border-top:3px solid transparent;
     min-width:66px;justify-content:center;box-shadow:none;
   }
+  .nav button svg{width:22px;height:22px;margin-bottom:2px}
   .nav button.on{border-top-color:var(--gold-500);border-color:transparent;border-top-color:var(--gold-500)}
+  .nav .nav-label{display:none}
   .main{margin-right:0;padding:16px 14px 90px}
   .top h1{flex:1 1 100%;font-size:1.35rem}
   .sp{width:100%;margin:0}
@@ -586,6 +647,34 @@ const ALL_ENTITIES=[DIRECTOR,...DEPTS];
 const ST={available:'متاحة',pending:'بانتظار التقييم',approved:'معتمدة',needs_revision:'تحتاج مراجعة',sent:'غير مقروءة',reviewed:'تم الرد',read:'مقروءة',overdue:'متأخرة'};
 const PRI={normal:'⚪ عادي',important:'🟡 مهم',urgent:'🔴 عاجل'};
 const TYPES={report:'تقرير رسمي',request:'طلب تعاون / مساعدة',inquiry:'استفسار',approval:'طلب اعتماد',referral:'إحالة'};
+
+/* ============================================================
+   🎨 الأيقونات SVG — بدل الإيموجي
+   ============================================================ */
+const ICONS={
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1V9.5z"/></svg>',
+  building:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M9 13h.01M9 17h.01M15 9h.01M15 13h.01M15 17h.01"/></svg>',
+  tasks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z"/></svg>',
+  inbox:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-4 4 4 5-6"/></svg>',
+  ledger:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13a3 3 0 013 3v13H7a3 3 0 01-3-3V4zM4 17a3 3 0 013-3h13"/></svg>',
+  admin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 9l10 6 10-6-10-6zM2 17l10 6 10-6M2 13l10 6 10-6"/></svg>',
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
+  upload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>',
+  megaphone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8v18l-18-8v-2zM11.6 16.8a3 3 0 11-5.8-1.6"/></svg>',
+  graduation:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 9l10 6 10-6-10-6zM2 17l10 6 10-6M2 13l10 6 10-6"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+  emptyChat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z"/><path d="M8 9h8M8 13h5"/></svg>',
+  emptyInbox:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/></svg>',
+  emptyBuilding:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M9 13h.01M9 17h.01M15 9h.01M15 13h.01M15 17h.01"/></svg>',
+  emptyTasks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>',
+  emptyChart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-4 4 4 5-6"/></svg>'
+};
+
 const TASKS={
 'الإدارة العامة':[{k:'meeting',t:'اجتماع صباحي',d:'اعقد اجتماعاً وحدد الأهداف',f:['موضوع الاجتماع','الحضور','القرارات']},{k:'dist',t:'توزيع المهام',d:'وزّع المهام على الأقسام',f:['المهام الموزعة','ملاحظات']}],
 'المالية والمحاسبة':[{k:'inv',t:'إصدار فاتورة',d:'أصدر فاتورة لزبون',f:['اسم الزبون','المنتج','الكمية#','السعر#']},{k:'exp',t:'تسجيل مصاريف',d:'سجّل مصاريف اليوم',f:['البند','المبلغ#','ملاحظات']}],
@@ -626,14 +715,14 @@ const WS_CONFIG={
 ]};
 
 const NAV=[
-  ['dashboard','🏠','لوحة التحكم'],
-  ['workspace','🏛️','مساحة القسم','s'],
-  ['tasks','📋','مهامي','s'],
-  ['chat','💬','الدردشة الحية'],
-  ['inbox','✉️','التقارير والمراسلات'],
-  ['reports','📊','تقاريري','s'],
-  ['ledger','📒','الحسابات','f'],
-  ['admin','🎓','لوحة المدير','t']
+  ['dashboard',ICONS.home,'لوحة التحكم'],
+  ['workspace',ICONS.building,'مساحة القسم','s'],
+  ['tasks',ICONS.tasks,'مهامي','s'],
+  ['chat',ICONS.chat,'الدردشة الحية'],
+  ['inbox',ICONS.inbox,'التقارير والمراسلات'],
+  ['reports',ICONS.chart,'تقاريري','s'],
+  ['ledger',ICONS.ledger,'الحسابات','f'],
+  ['admin',ICONS.admin,'لوحة المدير','t']
 ];
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -664,6 +753,28 @@ function restoreSession(){
 }
 const isT=()=>user&&user.t, stu=()=>(user&&user.s?(DB.students.find(x=>x.id===user.s.id)||user.s):null), dept=()=>stu()?.dept;
 const myEntity=()=>isT()?DIRECTOR:(dept()||DEPTS[0]);
+
+/* ============================================================
+   🎨 Avatar — دوائر حروف
+   ============================================================ */
+function avatarFor(name, kind, size){
+  const letter=(String(name||'?').trim().charAt(0)||'?');
+  const isGold=(kind===DIRECTOR||kind==='director'||kind==='الإدارة العامة'||kind==='admin');
+  const cls='avatar '+(isGold?'gold ':'')+(size||'');
+  return `<span class="${cls}" aria-hidden="true">${esc(letter)}</span>`;
+}
+
+/* ============================================================
+   🎨 Empty State احترافي
+   ============================================================ */
+function emptyState(iconSvg, title, desc, action){
+  return `<div class="empty-pro">
+    ${iconSvg||ICONS.emptyInbox}
+    <h3>${esc(title)}</h3>
+    <p>${esc(desc)}</p>
+    ${action||''}
+  </div>`;
+}
 
 const ATT_ACCEPT='.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv';
 const MAX_ATTACHMENT_SIZE=1024*1024;
@@ -730,8 +841,19 @@ function render(){
   if(!user){ location.href='index.html'; return; }
   const items=NAV.filter(n=>!n[3]||(n[3]==='t'?isT():n[3]==='f'?(isT()||dept()==='المالية والمحاسبة'):stu()));
   if(!items.some(n=>n[0]===page))page='dashboard';
-  $('#nav').innerHTML=items.map(n=>`<button class="${n[0]===page?'on':''}" onclick="go('${n[0]}')"><i>${n[1]}</i>${n[2]}${n[0]==='inbox'&&unread()?` <b class="unread-dot">${unread()}</b>`:''}</button>`).join('');
-  $('#who').innerHTML=user?`<b>${isT()?'المدير':esc(stu().name)}</b><span>${isT()?'إدارة جميع المكاتب':esc(stu().dept)}</span>`:'<b>زائر</b><span>لم تسجل الدخول</span>';
+  $('#nav').innerHTML=items.map(n=>`<button class="${n[0]===page?'on':''}" onclick="go('${n[0]}')" aria-label="${esc(n[2])}">${n[1]}<span class="nav-label">${n[2]}</span>${n[0]==='inbox'&&unread()?` <b class="unread-dot">${unread()}</b>`:''}</button>`).join('');
+
+  // 🎨 who مع Avatar
+  $('#who').innerHTML=user
+    ? `<div class="who-row">
+         ${avatarFor(isT()?'المدير':stu().name, isT()?DIRECTOR:dept())}
+         <div class="who-text">
+           <b>${isT()?'المدير':esc(stu().name)}</b>
+           <span>${isT()?'إدارة جميع المكاتب':esc(stu().dept)}</span>
+         </div>
+       </div>`
+    : '<b>زائر</b><span>لم تسجل الدخول</span>';
+
   $('#profBtn').style.display=stu()?'':'none';$('#authBtn').textContent=user?'تسجيل الخروج':'تسجيل الدخول';
   const d=$('#dept');d.style.display=user?'':'none';d.textContent=isT()?'المدير':dept()||'';
   $('#title').textContent=(NAV.find(n=>n[0]===page)||[])[2]||'';
@@ -744,7 +866,7 @@ $('#authBtn').onclick=()=>user?logout():location.href='index.html';
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function notify(){if(!stu())return;const n=DB.tasks.filter(t=>t.sid===stu().id&&t.seen===false&&(t.status==='approved'||t.status==='needs_revision'));if(n.length){n.forEach(t=>t.seen=true);save();toast('🔔 تم تقييم '+n.length+' من مهامك','s')}}
 
-const guest=()=>`<div class="card empty">سجّل الدخول للمتابعة<br><br><button class="btn g" onclick="location.href='index.html'">تسجيل الدخول</button></div>`;
+const guest=()=>`<div class="card">${emptyState(ICONS.user,'مرحباً بك','سجّل الدخول للمتابعة والوصول إلى لوحة التحكم.',`<button class="btn g" onclick="location.href='index.html'">تسجيل الدخول</button>`)}</div>`;
 const stat=(n,l)=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`;
 const today=()=>new Date().toISOString().slice(0,10),r2=x=>Math.round(x*100)/100;
 let msq='';
@@ -757,7 +879,7 @@ const okc=`<button class="btn o" onclick="closeModal()">إلغاء</button>`;
 const wsKinds=d=>WS_CONFIG[d]||[];
 const wsType=(d,k)=>wsKinds(d).find(x=>x.k===k);
 
-/* الدردشة الحية بين المدير وجميع الأقسام، وبين الأقسام وبعضها */
+/* الدردشة الحية */
 function channelKey(a,b){
   return [a,b].sort().join('::');
 }
@@ -832,7 +954,10 @@ function vChat(){
       const cKey=channelKey(DIRECTOR,d);
       const cnt=(DB.chats||[]).filter(m=>normalizeChatChannel(m)===cKey).length;
       const isAct=(a===DIRECTOR&&b===d)||(b===DIRECTOR&&a===d);
-      return `<button class="office-btn ${isAct?'active':''}" onclick="selectChatPeer('${esc(d)}')"><span>🏢 ${esc(d)}</span><span class="mu" style="color:inherit">${cnt}</span></button>`;
+      return `<button class="office-btn ${isAct?'active':''}" onclick="selectChatPeer('${esc(d)}')">
+        <span class="office-btn-inner">${avatarFor(d,d,'sm')}<span>${esc(d)}</span></span>
+        <span class="mu">${cnt}</span>
+      </button>`;
     }).join('');
 
     sidebar=`<div class="card" style="margin-bottom:0">
@@ -854,40 +979,49 @@ function vChat(){
       <div class="office-list">${peers.map(p=>{
         const cKey=channelKey(me,p);
         const cnt=(DB.chats||[]).filter(m=>normalizeChatChannel(m)===cKey).length;
-        const icon=p===DIRECTOR?'👔':'🏢';
-        return `<button class="office-btn ${b===p?'active':''}" onclick="selectChatPeer('${esc(p)}')"><span>${icon} ${esc(p)}</span><span class="mu" style="color:inherit">${cnt}</span></button>`;
+        return `<button class="office-btn ${b===p?'active':''}" onclick="selectChatPeer('${esc(p)}')">
+          <span class="office-btn-inner">${avatarFor(p,p,'sm')}<span>${esc(p)}</span></span>
+          <span class="mu">${cnt}</span>
+        </button>`;
       }).join('')}</div>
     </div>`;
   }
 
+  // 🎨 Empty state + Avatars في الفقاعات
   const feedHtml=msgs.length
     ? msgs.map(m=>{
         const from=m.fromEntity||(m.senderRole==='director'?DIRECTOR:m.office);
         const mine=from===me;
         return `<div class="bubble ${mine?'mine':''}">
-          <div class="meta"><b>${esc(m.senderName||from)}</b><span>${new Date(m.at).toLocaleTimeString('ar-JO',{hour:'2-digit',minute:'2-digit'})}</span></div>
+          <div class="meta">
+            <span class="bubble-meta-name">${avatarFor(m.senderName||from,from,'sm')} ${esc(m.senderName||from)}</span>
+            <span>${new Date(m.at).toLocaleTimeString('ar-JO',{hour:'2-digit',minute:'2-digit'})}</span>
+          </div>
           <div class="txt">${esc(m.text)}</div>
         </div>`;
       }).join('')
-    : `<div class="empty">لا توجد رسائل بعد بين <b>${esc(a)}</b> و<b>${esc(b)}</b>. ابدأ المحادثة الآن.</div>`;
+    : emptyState(ICONS.emptyChat,'ابدأ المحادثة',`لا توجد رسائل بعد بين ${a} و${b}. أرسل أول رسالة لبدء التواصل.`);
 
   const canSend=!isT()||(a===DIRECTOR||b===DIRECTOR);
 
   return `<div class="card hero"><div style="flex:1">
-    <h2 style="color:#f6e7c6;border:0;margin:0">💬 الدردشة الحية — ${esc(a)} ↔ ${esc(b)}</h2>
+    <h2 style="color:#f6e7c6;border:0;margin:0">الدردشة الحية — ${esc(a)} ↔ ${esc(b)}</h2>
     <p>تواصل فوري ومباشر بين المدير وجميع الأقسام، وبين الأقسام وبعضها لتنسيق العمل اليومي.</p>
   </div></div>
   <div class="chat-layout">
     ${sidebar}
     <div class="card chat-panel" style="margin-bottom:0">
       <div class="chat-head">
-        <div><b>${esc(a)} ↔ ${esc(b)}</b><div class="mu">${msgs.length} رسالة في هذه القناة</div></div>
+        <div class="chat-head-main">
+          ${avatarFor(a,a)}
+          <div><b>${esc(a)}</b> <span class="mu">↔</span> <b>${esc(b)}</b><div class="mu">${msgs.length} رسالة في هذه القناة</div></div>
+        </div>
         <span class="st approved">متصل حي</span>
       </div>
       <div class="chat-feed" id="chatFeed">${feedHtml}</div>
       ${canSend?`<div class="chat-form">
         <textarea id="chatInput" placeholder="اكتب رسالتك هنا..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLiveChat()}"></textarea>
-        <button class="btn g" onclick="sendLiveChat()">إرسال ➤</button>
+        <button class="btn g" onclick="sendLiveChat()">${ICONS.send} إرسال</button>
       </div>`:`<div class="mu" style="padding-top:8px;border-top:1px solid var(--line)">وضع المراقبة: اختر «المدير» كأحد الطرفين للمشاركة في المحادثة.</div>`}
     </div>
   </div>`;
@@ -933,7 +1067,7 @@ async function submitFreeWork(){
 function vWorkspace(){
  if(!stu())return guest();
  const d=dept(),kinds=wsKinds(d),rows=DB.workspaces?.[d]||[],done=rows.filter(x=>x.done).length;
- const actions=`<div class="workspace-actions">${kinds.map(k=>`<button class="quick-action" onclick="workspaceForm('','${k.k}')"><b>${k.icon}</b><span>+ ${esc(k.label)}</span></button>`).join('')}</div>`;
+ const actions=`<div class="workspace-actions">${kinds.map(k=>`<button class="quick-action" onclick="workspaceForm('','${k.k}')"><b style="font-size:1.65rem;line-height:1.2">${k.icon}</b><span>${esc(k.label)}</span></button>`).join('')}</div>`;
  let finance='';
  if(d==='المالية والمحاسبة'){
   const income=rows.reduce((n,r)=>n+(r.kind==='invoice'&&r.data?.status==='مدفوعة'?+r.data.amount||0:r.kind==='journal'&&r.data?.direction==='إيراد'?+r.data.amount||0:0),0);
@@ -941,19 +1075,21 @@ function vWorkspace(){
   const receivable=rows.reduce((n,r)=>n+(r.kind==='invoice'&&r.data?.status!=='مدفوعة'?+r.data.amount||0:0),0);
   finance=`<div class="grid">${stat(r2(income)+' د.أ','إيراد محصل')}${stat(r2(expense)+' د.أ','مصروفات مسجلة')}${stat(r2(income-expense)+' د.أ','صافي القيود')}${stat(r2(receivable)+' د.أ','ذمم مستحقة')}${stat(r2(DB.company?.budget||0)+' د.أ','ميزانية الشركة')}</div>`;
  }
- const listing=rows.length?`<div class="card"><h2>سجلات مساحة القسم (${rows.length})</h2><div class="tw"><table class="workspace-table"><thead><tr><th>العنوان / النوع</th><th>تفاصيل السجل</th><th>الحالة</th><th>تاريخ التحديث</th><th>الإجراءات</th></tr></thead><tbody>${rows.slice().reverse().map(r=>{
+ const listing=rows.length
+  ?`<div class="card"><h2>سجلات مساحة القسم (${rows.length})</h2><div class="tw"><table class="workspace-table"><thead><tr><th>العنوان / النوع</th><th>تفاصيل السجل</th><th>الحالة</th><th>تاريخ التحديث</th><th>الإجراءات</th></tr></thead><tbody>${rows.slice().reverse().map(r=>{
   const type=wsType(d,r.kind),entries=Object.entries(r.data||{}).filter(([,v])=>v!==''&&v!=null);
   const stage=(r.data||{}).status||(r.data||{}).stage||(r.data||{}).priority||'—';
   return`<tr class="${r.done?'done-row':''}"><td><b>${esc(r.title)}</b><div class="mu">${type?.icon||'📌'} ${esc(type?.label||r.kind)}</div></td><td><details><summary>عرض البيانات (${entries.length})</summary>${entries.map(([key,value])=>{const field=type?.fields.find(f=>f[0]===key);return`<div><b>${esc(field?.[1]||key)}:</b> ${esc(value)}</div>`}).join('')}${r.attachments?.length?attachmentMarkup(r.attachments):''}</details></td><td><span class="st ${r.done?'approved':'pending'}">${r.done?'مكتمل':esc(stage)}</span></td><td>${new Date(r.updatedAt||r.createdAt||Date.now()).toLocaleDateString('ar-JO')}</td><td><div class="row"><button class="btn o sm" onclick="workspaceForm('${r.id}','${r.kind}')">تعديل</button><button class="btn sm" onclick="toggleWorkspaceDone('${r.id}')">${r.done?'إعادة للمتابعة':'مكتمل ✓'}</button><button class="btn d sm" onclick="confirmWorkspaceDelete('${r.id}')">حذف</button></div></td></tr>`;
- }).join('')}</tbody></table></div></div>`:'<div class="card empty">لا توجد سجلات بعد. ابدأ بأحد الإجراءات السريعة أعلاه.</div>';
- return`<section class="card hero workspace-intro"><div class="workspace-mark">🏛️</div><div><h2 style="color:#f6e7c6;border:0;margin:0">مساحة ${esc(d)}</h2><p>أدوات تطبيقية لتنظيم العمل والتعاون داخل القسم.</p></div></section>
+ }).join('')}</tbody></table></div></div>`
+  :emptyState(ICONS.emptyBuilding,'مساحة القسم فارغة','ابدأ بإضافة أول سجل — اجتماع، قرار، أو مهمة تطبيقية من الإجراءات أعلاه.',kinds.length?`<button class="btn g sm" onclick="workspaceForm('','${kinds[0].k}')">${ICONS.upload} إضافة سجل</button>`:'');
+ return`<section class="card hero workspace-intro"><div class="workspace-mark">${ICONS.building}</div><div><h2 style="color:#f6e7c6;border:0;margin:0">مساحة ${esc(d)}</h2><p>أدوات تطبيقية لتنظيم العمل والتعاون داخل القسم.</p></div></section>
 <div class="grid">${stat(rows.length,'إجمالي السجلات')}${stat(rows.length-done,'قيد المتابعة')}${stat(done,'مكتملة')}</div>
 <section class="card"><h2>إجراءات القسم</h2>${actions}</section>${finance}${listing}
-<section class="card free-submit"><h2>✉️ إرسال عمل تطبيقي إلى المدير</h2><p class="mu">قدّم تقريراً أو خطة أو ملفاً تطبيقياً ليقوم المدير بمراجعته واعتماده.</p>
+<section class="card free-submit"><h2>إرسال عمل تطبيقي إلى المدير</h2><p class="mu">قدّم تقريراً أو خطة أو ملفاً تطبيقياً ليقوم المدير بمراجعته واعتماده.</p>
 <div class="grid" style="margin-top:8px"><div><label for="free-title">عنوان العمل</label><input id="free-title" maxlength="120" placeholder="مثال: خطة تشغيلية للربع الأول"></div><div><label for="free-type">نوع العمل</label><select id="free-type">${['تقرير','خطة','دراسة','تحليل','عرض تقديمي','أخرى'].map(x=>`<option>${x}</option>`).join('')}</select></div></div>
 <label for="free-details">التفاصيل</label><textarea id="free-details" placeholder="اكتب وصف العمل والنتائج أو التوصيات"></textarea><label for="free-link">رابط مرفق (اختياري)</label><input id="free-link" type="url" placeholder="https://...">
 <div class="attachment-box"><label for="free-files">مرفقات من الجهاز</label><input id="free-files" type="file" multiple accept="${ATT_ACCEPT}"><div class="file-drop-hint">PDF، Word، Excel، PowerPoint أو صور — حتى 1 ميغابايت لكل ملف، و3 ملفات كحد أقصى.</div></div>
-<button class="btn g" style="margin-top:12px" onclick="submitFreeWork()">إرسال للمراجعة</button></section>`;
+<button class="btn g" style="margin-top:12px" onclick="submitFreeWork()">${ICONS.upload} إرسال للمراجعة</button></section>`;
 }
 
 function fx(t){const d=t.data||{},n=k=>+d[k]||0,c=DB.company;
@@ -966,10 +1102,10 @@ function broadcastAdmin(d,kind,title,v){
  const body=(m?['التاريخ: '+(v.date||'-'),'الحالة: '+(v.status||'-'),'الحضور: '+(v.attendees||'-'),'جدول الأعمال: '+(v.agenda||'-')]:['تاريخ القرار: '+(v.date||'-'),'المسؤول عن التنفيذ: '+(v.owner||'-'),'الحالة: '+(v.status||'-'),'التفاصيل: '+(v.notes||'-')]).join('\n');
  DEPTS.filter(x=>x!==d).forEach(x=>sendRaw(x,m?'request':'report','important',(m?'دعوة اجتماع: ':'قرار إداري: ')+title,body));
 }
-function boardH(){const rows=(DB.workspaces?.['الإدارة العامة']||[]).filter(r=>r.kind==='decision'||r.kind==='meeting').slice().reverse().slice(0,5);if(!rows.length)return '';return`<div class="card"><h2>📌 قرارات واجتماعات الإدارة العامة</h2>${rows.map(r=>{const d=r.data||{},m=r.kind==='meeting';return`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="row"><b>${m?'🗓️':'⚖️'} ${esc(r.title)}</b><span class="st ${r.done?'approved':'pending'}">${esc(d.status||(m?'اجتماع':'قرار'))}</span></div><div class="mu">${m?'اجتماع':'قرار إداري'}${d.date?' · '+esc(d.date):''}</div></div>`}).join('')}</div>`}
+function boardH(){const rows=(DB.workspaces?.['الإدارة العامة']||[]).filter(r=>r.kind==='decision'||r.kind==='meeting').slice().reverse().slice(0,5);if(!rows.length)return '';return`<div class="card"><h2>قرارات واجتماعات الإدارة العامة</h2>${rows.map(r=>{const d=r.data||{},m=r.kind==='meeting';return`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="row"><b>${m?'🗓️':'⚖️'} ${esc(r.title)}</b><span class="st ${r.done?'approved':'pending'}">${esc(d.status||(m?'اجتماع':'قرار'))}</span></div><div class="mu">${m?'اجتماع':'قرار إداري'}${d.date?' · '+esc(d.date):''}</div></div>`}).join('')}</div>`}
 function vLedger(){const L=DB.led||[],s=t=>r2(L.filter(x=>x.t===t).reduce((a,x)=>a+x.a,0)),i=s('in'),o=s('out');
-return`<div class="grid">${stat(i+' د.أ','الإيرادات')}${stat(o+' د.أ','المصروفات')}${stat(r2(i-o)+' د.أ',i>=o?'صافي الفائض':'صافي العجز')}${stat(DB.company.budget+' د.أ','ميزانية الشركة')}</div><div class="card"><h2>دفتر الحسابات</h2><div class="tw"><table><thead><tr><th>التاريخ</th><th>البند</th><th>النوع</th><th>المبلغ</th></tr></thead><tbody>${L.slice().reverse().map(x=>`<tr><td>${new Date(x.at).toLocaleDateString('ar')}</td><td>${esc(x.n)}</td><td>${x.t==='in'?'إيراد':'مصروف'}</td><td style="color:var(--${x.t==='in'?'ok':'no'})">${x.t==='in'?'+':'-'}${x.a}</td></tr>`).join('')||'<tr><td colspan=4 class=empty>لا قيود بعد</td></tr>'}</tbody></table></div></div>`}
-function annH(){const a=(DB.ann||[]).slice(-3).reverse();return a.length?`<div class="card"><h2>📢 إعلانات</h2>${a.map(x=>`<div class="row" style="padding:5px 0"><span>${esc(x.t)}</span>${isT()?`<button class="btn d sm" onclick="delAnn('${x.id}')">حذف</button>`:`<span class="mu">${new Date(x.at).toLocaleDateString('ar')}</span>`}</div>`).join('')}</div>`:''}
+return`<div class="grid">${stat(i+' د.أ','الإيرادات')}${stat(o+' د.أ','المصروفات')}${stat(r2(i-o)+' د.أ',i>=o?'صافي الفائض':'صافي العجز')}${stat(DB.company.budget+' د.أ','ميزانية الشركة')}</div><div class="card"><h2>دفتر الحسابات</h2>${L.length?`<div class="tw"><table><thead><tr><th>التاريخ</th><th>البند</th><th>النوع</th><th>المبلغ</th></tr></thead><tbody>${L.slice().reverse().map(x=>`<tr><td>${new Date(x.at).toLocaleDateString('ar')}</td><td>${esc(x.n)}</td><td>${x.t==='in'?'إيراد':'مصروف'}</td><td style="color:var(--${x.t==='in'?'ok':'no'})">${x.t==='in'?'+':'-'}${x.a}</td></tr>`).join('')}</tbody></table></div>`:emptyState(ICONS.emptyChart,'لا قيود محاسبية بعد','ستظهر القيود تلقائياً عند اعتماد فواتير أو تسجيل مصاريف.')}</div>`}
+function annH(){const a=(DB.ann||[]).slice(-3).reverse();return a.length?`<div class="card"><h2>إعلانات</h2>${a.map(x=>`<div class="row" style="padding:5px 0"><span>${esc(x.t)}</span>${isT()?`<button class="btn d sm" onclick="delAnn('${x.id}')">حذف</button>`:`<span class="mu">${new Date(x.at).toLocaleDateString('ar')}</span>`}</div>`).join('')}</div>`:''}
 function delAnn(id){DB.ann=DB.ann.filter(y=>y.id!==id);save();render()}
 function annNew(){modal(`<h2>إعلان جديد</h2><textarea id="at"></textarea><div class="acts"><button class="btn g" onclick="saveAnn()">نشر</button>${okc}</div>`)}
 function saveAnn(){const t=$('#at').value.trim();if(!t)return toast('اكتب الإعلان','e');(DB.ann=DB.ann||[]).push({id:uid(),t,at:Date.now()});save();closeModal();render();toast('تم النشر','s')}
@@ -1003,11 +1139,28 @@ function vDash(){
   let deadline='';
   if(stu()){const defs=allT(dept());const overdue=defs.filter(d=>{const e=last(stu().id,d.k);return d.due&&d.due<today()&&(!e||e.status!=='approved')});if(overdue.length)deadline=`<div class="deadline-callout danger"><b>تنبيه مهام متأخرة:</b> لديك ${overdue.length} مهمة تحتاج متابعة.</div>`}
   const quick=isT()
-    ? `<div class="quick-actions"><button class="quick-action" onclick="go('admin')"><b>🎓</b><span>مراجعة المهام</span></button><button class="quick-action" onclick="go('chat')"><b>💬</b><span>دردشة المكاتب</span></button><button class="quick-action" onclick="go('inbox')"><b>✉️</b><span>تقارير الأقسام</span></button></div>`
-    : `<div class="quick-actions"><button class="quick-action" onclick="go('tasks')"><b>📋</b><span>مهامي</span></button><button class="quick-action" onclick="go('chat')"><b>💬</b><span>الدردشة الحية</span></button><button class="quick-action" onclick="msgForm()"><b>📤</b><span>رفع تقرير</span></button></div>`;
-  const hero=`<div class="card hero"><div style="flex:1"><h2 style="color:#f6e7c6;border:0;margin:0">${isT()?'أهلاً بك أيها المدير 👋':'أهلاً '+esc(stu().name)+' 👋'}</h2><div>${isT()?'تابع مهام الأقسام وتقاريرها وتواصل مباشرة مع كل مكتب عبر الدردشة الحية.':'بيئة عمل تطبيقية لقسم '+esc(dept())+' — نفّذ المهام، ارفع التقارير وتواصل مع المدير وبقية الأقسام.'}</div></div></div>`;
+    ? `<div class="quick-actions"><button class="quick-action" onclick="go('admin')">${ICONS.graduation}<span>مراجعة المهام</span></button><button class="quick-action" onclick="go('chat')">${ICONS.chat}<span>دردشة المكاتب</span></button><button class="quick-action" onclick="go('inbox')">${ICONS.inbox}<span>تقارير الأقسام</span></button></div>`
+    : `<div class="quick-actions"><button class="quick-action" onclick="go('tasks')">${ICONS.tasks}<span>مهامي</span></button><button class="quick-action" onclick="go('chat')">${ICONS.chat}<span>الدردشة الحية</span></button><button class="quick-action" onclick="msgForm()">${ICONS.upload}<span>رفع تقرير</span></button></div>`;
+
+  // 🎨 Hero مع Avatar
+  const heroName=isT()?'المدير':stu().name;
+  const heroKind=isT()?DIRECTOR:dept();
+  const hero=`<div class="card hero">
+    <div class="hero-avatar">${avatarFor(heroName,heroKind,'lg')}</div>
+    <div style="flex:1">
+      <h2 style="color:#f6e7c6;border:0;margin:0">${isT()?'أهلاً بك أيها المدير':'أهلاً '+esc(stu().name)}</h2>
+      <div>${isT()?'تابع مهام الأقسام وتقاريرها وتواصل مباشرة مع كل مكتب عبر الدردشة الحية.':'بيئة عمل تطبيقية لقسم '+esc(dept())+' — نفّذ المهام، ارفع التقارير وتواصل مع المدير وبقية الأقسام.'}</div>
+    </div>
+  </div>`;
+
+  // 🎨 Empty state لآخر التقارير
+  const recentList=rec.length
+    ? rec.map(m=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(m.subject)}</b> <span class="mu">من ${esc(m.from)} إلى ${esc(m.to)}</span></div>`).join('')
+    : emptyState(ICONS.emptyInbox,'لا توجد مراسلات بعد','ابدأ برفع أول تقرير أو تواصل مع فريقك عبر الدردشة الحية.',`<button class="btn g sm" onclick="msgForm()">${ICONS.upload} رفع تقرير جديد</button>`);
+
   return`${hero}${annH()}${boardH()}${filters}${deadline}<div class="grid">${st}</div>${quick}
-<div class="card"><h2>آخر التقارير والمراسلات</h2>${rec.length?rec.map(m=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(m.subject)}</b> <span class="mu">من ${esc(m.from)} إلى ${esc(m.to)}</span></div>`).join(''):'<div class="empty">لا يوجد نشاط بعد</div>'}</div>`}
+<div class="card"><h2>آخر التقارير والمراسلات</h2>${recentList}</div>`;
+}
 
 function vTasks(){
   if(!stu())return guest();
@@ -1015,20 +1168,27 @@ function vTasks(){
   const dn=new Set(DB.tasks.filter(t=>t.sid===s.id&&t.status==='approved').map(t=>t.key)).size;
   const pct=defs.length?Math.round(dn/defs.length*100):0;
   const visible=defs.filter(d=>{const e=last(s.id,d.k),st=e?e.status:'available',over=d.due&&d.due<today()&&st!=='approved';const q=(d.t+' '+d.d).toLowerCase().includes(taskSearch.toLowerCase());return q&&(taskFilter==='all'||(taskFilter==='overdue'?over:taskFilter===st))});
+
+  const taskList=visible.map(d=>{
+    const e=last(s.id,d.k),st=e?e.status:'available',over=d.due&&d.due<today()&&st!=='approved',badge=over?'overdue':st;
+    return`<div class="card task-card ${over?'overdue':''}"><div class="row"><div><b>${esc(d.t)}</b><br><span class="mu">${esc(d.d)}${d.due?' · آخر موعد: '+d.due+(over?' (متأخرة)':''):''}</span></div><span class="st ${badge}">${over?ST.overdue:ST[st]}</span></div>
+${st!=='pending'?`<button class="btn sm" style="margin-top:10px" onclick="taskForm('${d.k}')">${st==='available'?'بدء المهمة':st==='approved'?'مهمة جديدة':'إعادة المحاولة'}</button>`:''}
+${e?`<details class="box"><summary>عرض ما أرسلته</summary>${Object.entries(e.data||{}).map(([k,v])=>`<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join('')}${e.attachments?.length?attachmentMarkup(e.attachments):''}</details>`:''}${e&&e.score?`<div class="mu">التقييم: ${esc(e.score)}</div>`:''}${e&&e.feedback?`<div class="box"><b>ملاحظة المدير:</b> ${esc(e.feedback)}</div>`:''}</div>`;
+  }).join('');
+
   return`<div class="card"><div class="row"><b>تقدمك في المهام</b><span>${dn} / ${defs.length} (${pct}%)</span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" style="margin-top:8px"><i style="width:${pct}%"></i></div></div>
-<div class="filters"><input type="search" placeholder="🔍 البحث في المهام" value="${esc(taskSearch)}" onchange="taskSearch=this.value;render()" aria-label="البحث في المهام"><select onchange="taskFilter=this.value;render()" aria-label="تصفية المهام"><option value="all">كل الحالات</option><option value="available" ${taskFilter==='available'?'selected':''}>متاحة</option><option value="pending" ${taskFilter==='pending'?'selected':''}>بانتظار التقييم</option><option value="approved" ${taskFilter==='approved'?'selected':''}>معتمدة</option><option value="needs_revision" ${taskFilter==='needs_revision'?'selected':''}>تحتاج مراجعة</option><option value="overdue" ${taskFilter==='overdue'?'selected':''}>متأخرة</option></select></div>`+visible.map(d=>{const e=last(s.id,d.k),st=e?e.status:'available',over=d.due&&d.due<today()&&st!=='approved',badge=over?'overdue':st;
-    return`<div class="card task-card ${over?'overdue':''}"><div class="row"><div><b>${esc(d.t)}</b><br><span class="mu">${esc(d.d)}${d.due?' · ⏰ آخر موعد: '+d.due+(over?' (متأخرة)':''):''}</span></div><span class="st ${badge}">${over?ST.overdue:ST[st]}</span></div>
-${st!=='pending'?`<button class="btn sm" style="margin-top:10px" onclick="taskForm('${d.k}')">${st==='available'?'بدء المهمة':st==='approved'?'مهمة جديدة ↻':'إعادة المحاولة'}</button>`:''}
-${e?`<details class="box"><summary>عرض ما أرسلته</summary>${Object.entries(e.data||{}).map(([k,v])=>`<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join('')}${e.attachments?.length?attachmentMarkup(e.attachments):''}</details>`:''}${e&&e.score?`<div class="mu">التقييم: ${esc(e.score)}</div>`:''}${e&&e.feedback?`<div class="box"><b>ملاحظة المدير:</b> ${esc(e.feedback)}</div>`:''}</div>`}).join('')||'<div class="empty">لا توجد مهام لقسمك</div>'}
+<div class="filters"><input type="search" placeholder="البحث في المهام" value="${esc(taskSearch)}" onchange="taskSearch=this.value;render()" aria-label="البحث في المهام"><select onchange="taskFilter=this.value;render()" aria-label="تصفية المهام"><option value="all">كل الحالات</option><option value="available" ${taskFilter==='available'?'selected':''}>متاحة</option><option value="pending" ${taskFilter==='pending'?'selected':''}>بانتظار التقييم</option><option value="approved" ${taskFilter==='approved'?'selected':''}>معتمدة</option><option value="needs_revision" ${taskFilter==='needs_revision'?'selected':''}>تحتاج مراجعة</option><option value="overdue" ${taskFilter==='overdue'?'selected':''}>متأخرة</option></select></div>`
+  +(taskList||emptyState(ICONS.emptyTasks,'لا توجد مهام مطابقة','جرّب تغيير الفلاتر أو البحث بكلمات أخرى.'));
+}
 
 function taskForm(k){
   const d=tdef(dept(),k);if(!d)return;
   modal.taskKey=k;
   modal(`<h2>${esc(d.t)}</h2><p class="mu">${esc(d.d)}</p>${d.attachments?.length?`<div class="attachment-box"><b>مرفقات الإدارة</b>${attachmentMarkup(d.attachments)}</div>`:''}`+d.f.map(f=>{const n=f.endsWith('#');return`<label>${esc(f.replace('#',''))}</label><input data-f="${esc(f.replace('#',''))}" type="${n?'number':'text'}" ${n?'min="0" step="any"':''}>`}).join('')
   +(d.refer?`<label>إحالة إلى قسم (اختياري)</label><select id="tref"><option value="">— بدون إحالة —</option>${DEPTS.filter(x=>x!==dept()).map(x=>`<option>${x}</option>`).join('')}</select>`:'')
-  +(d.msg?`<div class="warn">⚠️ سيُرسل هذا التقرير تلقائياً إلى ${esc(d.msg)}.</div>`:'')
+  +(d.msg?`<div class="warn">سيُرسل هذا التقرير تلقائياً إلى ${esc(d.msg)}.</div>`:'')
   +`<div class="attachment-box"><label for="task-answer-files">إرفاق ملفات الإجابة من الجهاز</label><input id="task-answer-files" type="file" multiple accept="${ATT_ACCEPT}"><div class="file-drop-hint">PDF أو Word أو Excel أو PowerPoint أو صور — حتى 1 ميغابايت لكل ملف، و3 ملفات كحد أقصى.</div></div>`
-  +`<div class="acts"><button class="btn" onclick="submitTask('${k}')">إرسال للمراجعة</button><button class="btn o" onclick="closeModal()">إلغاء</button></div>`)}
+  +`<div class="acts"><button class="btn" onclick="submitTask('${k}')">${ICONS.send} إرسال للمراجعة</button><button class="btn o" onclick="closeModal()">إلغاء</button></div>`)}
 
 async function submitTask(k){
   const d=tdef(dept(),k),data={};let ok=true;
@@ -1047,7 +1207,6 @@ function sendRaw(to,type,priority,subject,body){
   DB.messages.push({id:uid(),from:myEntity(),fromLabel:senderLabel,to,type,priority,subject,body,status:'sent',reply:'',at:Date.now()});
 }
 
-/* التقارير والمراسلات الرسمية بين الأقسام وبعضها وبين الأقسام والمدير */
 function vInbox(){
   if(!user)return guest();
   const me=myEntity();
@@ -1061,17 +1220,35 @@ function vInbox(){
   const m=DB.messages.find(x=>x.id===openId);
   const canReply=m&&m.to===me&&(m.status==='sent'||m.status==='read');
 
+  // 🎨 قائمة الرسائل مع Avatars
+  const listHtml=ms.length
+    ? ms.map(x=>{
+        const fromName=x.fromLabel||x.from;
+        return `<div class="msg ${x.id===openId?'on':''}" onclick="openMsg('${x.id}')">
+          <div class="msg-head">
+            ${avatarFor(fromName,x.from,'sm')}
+            <div style="flex:1;min-width:0">
+              <div class="mu" style="font-size:.78rem">من ${esc(fromName)} ← إلى ${esc(x.to)}</div>
+              <div class="msg-subject">${esc(x.subject)}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0"><span class="st ${x.status}">${ST[x.status]||'مقروءة'}</span></div>
+          </div>
+          <div class="pv">${esc(x.body)}</div>
+        </div>`;
+      }).join('')
+    : emptyState(ICONS.emptyInbox,'لا توجد تقارير أو مراسلات','لم يتم العثور على رسائل مطابقة. ابدأ برفع تقرير جديد أو غيّر الفلاتر.',`<button class="btn g sm" onclick="msgForm()">${ICONS.upload} رفع تقرير</button>`);
+
   return`<div class="filters">
-    <button class="btn g" onclick="msgForm()">+ رفع تقرير / مراسلة</button>
-    <button class="btn o sm" onclick="markAllRead()">✓ تعيين الوارد مقروءاً</button>
-    <input type="search" placeholder="🔍 بحث في التقارير والرسائل" value="${esc(msq)}" onchange="msq=this.value;render()" aria-label="البحث في الرسائل">
+    <button class="btn g" onclick="msgForm()">${ICONS.upload} رفع تقرير / مراسلة</button>
+    <button class="btn o sm" onclick="markAllRead()">${ICONS.check} تعيين الوارد مقروءاً</button>
+    <input type="search" placeholder="بحث في التقارير والرسائل" value="${esc(msq)}" onchange="msq=this.value;render()" aria-label="البحث في الرسائل">
     <select onchange="filter=this.value;render()" aria-label="نوع الرسائل">${[['all',isT()?'كل تقارير الشركة':'كل المراسلات'],['inbox','الواردة إليّ'],['sent','الصادرة مني']].map(o=>`<option value="${o[0]}" ${filter===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
     <select onchange="priFilter=this.value;render()" aria-label="الأولوية"><option value="all">كل الأولويات</option>${Object.entries(PRI).map(([k,v])=>`<option value="${k}" ${priFilter===k?'selected':''}>${v}</option>`).join('')}</select>
   </div>`
-  +(ms.map(x=>`<div class="msg ${x.id===openId?'on':''}" onclick="openMsg('${x.id}')"><div class="row mu"><span>من: ${esc(x.fromLabel||x.from)} ← إلى: ${esc(x.to)}</span><span><span class="st ${x.status}">${ST[x.status]||'مقروءة'}</span> ${PRI[x.priority]||PRI.normal}</span></div><b>${esc(x.subject)}</b> <span class="mu">(${esc(TYPES[x.type]||'مراسلة')})</span><div class="pv">${esc(x.body)}</div></div>`).join('')||'<div class="card empty">لا توجد تقارير أو مراسلات مطابقة</div>')
-  +(m?`<div class="card"><h2>${esc(m.subject)}</h2><div class="mu">${TYPES[m.type]||''} · من ${esc(m.fromLabel||m.from)} إلى ${esc(m.to)} · ${new Date(m.at).toLocaleString('ar')}</div>
-  <div class="box" style="white-space:pre-wrap">${esc(m.body)}</div>${m.link?`<a href="${esc(m.link)}" target="_blank" rel="noopener">🔗 المرفق الخارجي</a>`:''}${m.attachments?.length?`<div class="attachment-box"><b>مرفقات التقرير</b>${attachmentMarkup(m.attachments)}</div>`:''}${(m.from===me)||isT()?`<button class="btn d sm" style="float:left" onclick="delMsg('${m.id}')">حذف</button>`:''}${m.reply?`<div class="reply"><b>الرد / الاعتماد (${esc(m.to)}):</b><br>${esc(m.reply)}</div>`:''}
-  ${canReply?`<label>اكتب ردك أو ملاحظات الاعتماد</label><textarea id="rb"></textarea><button class="btn g" style="margin-top:8px" onclick="reply('${m.id}')">إرسال الرد</button>`:''}</div>`:'');
+  +listHtml
+  +(m?`<div class="card"><h2>${esc(m.subject)}</h2><div class="mu" style="display:flex;align-items:center;gap:8px;margin-bottom:10px">${avatarFor(m.fromLabel||m.from,m.from,'sm')} ${TYPES[m.type]||''} · من ${esc(m.fromLabel||m.from)} إلى ${esc(m.to)} · ${new Date(m.at).toLocaleString('ar')}</div>
+  <div class="box" style="white-space:pre-wrap">${esc(m.body)}</div>${m.link?`<a href="${esc(m.link)}" target="_blank" rel="noopener">المرفق الخارجي</a>`:''}${m.attachments?.length?`<div class="attachment-box"><b>مرفقات التقرير</b>${attachmentMarkup(m.attachments)}</div>`:''}${(m.from===me)||isT()?`<button class="btn d sm" style="float:left" onclick="delMsg('${m.id}')">حذف</button>`:''}${m.reply?`<div class="reply"><b>الرد / الاعتماد (${esc(m.to)}):</b><br>${esc(m.reply)}</div>`:''}
+  ${canReply?`<label>اكتب ردك أو ملاحظات الاعتماد</label><textarea id="rb"></textarea><button class="btn g" style="margin-top:8px" onclick="reply('${m.id}')">${ICONS.send} إرسال الرد</button>`:''}</div>`:'');
 }
 function openMsg(id){
   const m=DB.messages.find(x=>x.id===id);openId=id;
@@ -1093,14 +1270,14 @@ function msgForm(){
   const targets=ALL_ENTITIES.filter(d=>d!==me);
   modal(`<h2>رفع تقرير / إرسال مراسلة</h2>
   <label>الجهة المستلمة (المدير أو أي قسم)</label>
-  <select id="mt">${targets.map(d=>`<option value="${esc(d)}">${d===DIRECTOR?'👔 المدير العام':('🏢 '+esc(d))}</option>`).join('')}</select>
+  <select id="mt">${targets.map(d=>`<option value="${esc(d)}">${d===DIRECTOR?'المدير العام':('🏢 '+esc(d))}</option>`).join('')}</select>
   <label>نوع المراسلة</label><select id="my">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
   <label>الأولوية</label><select id="mp">${Object.entries(PRI).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
   <label>عنوان التقرير / الموضوع</label><input id="ms" placeholder="مثال: تقرير الأداء الشهري أو طلب تنسيق">
   <label>محتوى التقرير / التفاصيل</label><textarea id="mb" placeholder="اكتب ملخص التقرير والنتائج أو الطلب..."></textarea>
   <label>رابط مرفق خارجي (اختياري)</label><input id="ml" placeholder="https://...">
   <div class="attachment-box"><label for="message-files">إرفاق ملفات التقرير من الجهاز</label><input id="message-files" type="file" multiple accept="${ATT_ACCEPT}"><div class="file-drop-hint">PDF، Word، Excel، PowerPoint أو صور — حتى 1 ميغابايت لكل ملف.</div></div>
-  <div class="acts"><button class="btn g" onclick="sendMsg()">إرسال التقرير</button><button class="btn o" onclick="closeModal()">إلغاء</button></div>`);
+  <div class="acts"><button class="btn g" onclick="sendMsg()">${ICONS.send} إرسال التقرير</button><button class="btn o" onclick="closeModal()">إلغاء</button></div>`);
 }
 async function sendMsg(){
   const s=$('#ms').value.trim(),b=$('#mb').value.trim();
@@ -1121,22 +1298,46 @@ function vReports(){
   const states=[['approved','معتمدة','#0f9d76'],['pending','قيد المراجعة','#d98a1a'],['needs_revision','تحتاج مراجعة','#d94848']];
   const max=Math.max(1,...states.map(x=>n(x[0])));
   const chart=`<div class="card"><h2>مؤشر الأداء التطبيقي</h2><div style="display:flex;align-items:flex-end;gap:10px;height:150px;padding:18px 12px 8px;border-bottom:1px solid var(--line)">${states.map(x=>`<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%"><i style="height:${Math.max(4,n(x[0])/max*100)}%;background:${x[2]};width:min(42px,70%);border-radius:5px 5px 0 0;display:block"></i><b>${n(x[0])}</b><span style="font-size:.78rem;color:var(--ink-500)">${x[1]}</span></div>`).join('')}</div><div class="row" style="margin-top:10px"><span class="mu">متوسط التقييم</span><b>${avg} / 100</b></div></div>`;
+
+  const logTable=ts.length
+    ?`<div class="tw"><table><thead><tr><th>المهمة</th><th>الحالة</th><th>ملاحظة المدير</th></tr></thead><tbody>${ts.map(t=>`<tr><td>${esc(tdef(t.dept,t.key)?.t||t.title||t.key)}${t.attachments?.length?`<div class="attachment-list">${attachmentMarkup(t.attachments)}</div>`:''}</td><td><span class="st ${t.status}">${ST[t.status]}</span></td><td>${esc(t.feedback)||'-'}</td></tr>`).join('')}</tbody></table></div>`
+    :emptyState(ICONS.emptyTasks,'لا توجد مهام في سجلك','ابدأ بتنفيذ مهامك من صفحة «مهامي» وستظهر هنا مع التقييمات.',`<button class="btn g sm" onclick="go('tasks')">${ICONS.tasks} الذهاب للمهام</button>`);
+
   return`<div class="grid">${stat(n('approved'),'معتمدة')}${stat(n('pending'),'قيد المراجعة')}${stat(n('needs_revision'),'تحتاج مراجعة')}${stat(ts.length,'إجمالي المهام')}</div>${chart}
-<div class="card"><h2>سجل المهام</h2><div class="tw"><table><thead><tr><th>المهمة</th><th>الحالة</th><th>ملاحظة المدير</th></tr></thead><tbody>
-${ts.map(t=>`<tr><td>${esc(tdef(t.dept,t.key)?.t||t.title||t.key)}${t.attachments?.length?`<div class="attachment-list">${attachmentMarkup(t.attachments)}</div>`:''}</td><td><span class="st ${t.status}">${ST[t.status]}</span></td><td>${esc(t.feedback)||'-'}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">لا توجد مهام بعد</td></tr>'}</tbody></table></div></div>`}
+<div class="card"><h2>سجل المهام</h2>${logTable}</div>`;
+}
 
 function vAdmin(){
   if(!isT())return guest();
   const pend=DB.tasks.filter(t=>t.status==='pending');
-  return`<div class="card"><div class="row" style="align-items:center"><h2 style="margin:0">مراجعة المهام المرسلة (${pend.length})</h2>${pend.length?`<div class="row" style="margin:0"><button class="btn sm" onclick="confirmGradeAll('approved')">اعتماد الكل</button><button class="btn o sm" onclick="confirmGradeAll('needs_revision')">إعادة الكل للمراجعة</button></div>`:''}</div>${pend.map(t=>{const s=DB.students.find(x=>x.id===t.sid);
-  const externalAttachment=/^https?:\/\//i.test(t.attachment||'')?`<p><a href="${esc(t.attachment)}" target="_blank" rel="noopener noreferrer">🔗 فتح المرفق الخارجي</a></p>`:'';
-  const localAttachments=t.attachments?.length?`<div class="attachment-box"><b>مرفقات العمل</b>${attachmentMarkup(t.attachments)}</div>`:'';
-  return`<div class="card" style="border-color:var(--gold-600)"><b>${esc(tdef(t.dept,t.key)?.t||t.title||t.key)}</b>${t.workType?` <span class="mu">— ${esc(t.workType)}</span>`:''} — ${esc(s?.name||'؟')} <span class="mu">(${esc(t.dept)})</span>
-<div class="box">${Object.entries(t.data||{}).map(([k,v])=>`<b>${esc(k)}:</b> ${esc(v)}`).join('<br>')}${externalAttachment}${localAttachments}</div>
-<div class="row"><input id="sc-${t.id}" type="number" min="0" max="100" placeholder="التقييم (0-100)" style="width:120px"><input id="fb-${t.id}" placeholder="ملاحظات المدير (اختياري)" style="flex:1;min-width:160px"><button class="btn sm" onclick="grade('${t.id}','approved')">اعتماد</button><button class="btn o sm" onclick="grade('${t.id}','needs_revision')">تحتاج مراجعة</button></div></div>`}).join('')||'<div class="empty">لا توجد مهام بانتظار المراجعة</div>'}</div>
-<div class="card"><h2>أعضاء المكاتب</h2><div class="filters"><select onchange="adDept=this.value;acls='';render()"><option value="">كل الأقسام</option>${DEPTS.map(d=>`<option ${d===adDept?'selected':''}>${d}</option>`).join('')}</select><select onchange="acls=this.value;render()"><option value="">كل الشعب</option>${[...new Set(DB.students.filter(s=>!adDept||s.dept===adDept).map(s=>s.cls).filter(Boolean))].map(c=>`<option ${c===acls?'selected':''}>${esc(c)}</option>`).join('')}</select></div><div class="tw"><table><thead><tr><th>الاسم</th><th>الشعبة</th><th>القسم</th><th>المعتمدة</th><th></th></tr></thead><tbody>
-${DB.students.filter(s=>(!adDept||s.dept===adDept)&&(!acls||s.cls===acls)).map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.cls)||'-'}</td><td>${esc(s.dept)}</td><td>${DB.tasks.filter(t=>t.sid===s.id&&t.status==='approved').length}</td><td><button class="btn o sm" onclick="stuForm('${s.id}')">تعديل</button> <button class="btn d sm" onclick="delStu('${s.id}')">حذف</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا يوجد أعضاء مطابقون للتصفية</td></tr>'}</tbody></table></div></div>
-<div class="card"><h2>أدوات المدير</h2><div class="row" style="margin-bottom:14px"><button class="btn" onclick="taskNew()">+ مهمة جديدة</button><button class="btn g" onclick="annNew()">📢 إعلان</button><button class="btn o" onclick="go('chat')">💬 دردشة المكاتب</button></div><h2>إدارة البيانات</h2><div class="row"><button class="btn o" onclick="exportData()">⬇️ نسخة JSON</button><button class="btn o" onclick="importData()">♻️ استعادة نسخة JSON</button><button class="btn o" onclick="exportCsv()">📄 تصدير CSV</button><button class="btn o" onclick="print()">🖨️ طباعة</button><button class="btn d" onclick="resetAll()">إعادة ضبط الشركة</button></div></div>`}
+
+  const pendList=pend.length
+    ? pend.map(t=>{
+        const s=DB.students.find(x=>x.id===t.sid);
+        const externalAttachment=/^https?:\/\//i.test(t.attachment||'')?`<p><a href="${esc(t.attachment)}" target="_blank" rel="noopener noreferrer">فتح المرفق الخارجي</a></p>`:'';
+        const localAttachments=t.attachments?.length?`<div class="attachment-box"><b>مرفقات العمل</b>${attachmentMarkup(t.attachments)}</div>`:'';
+        return`<div class="card" style="border-color:var(--gold-600)">
+          <div class="msg-head">
+            ${avatarFor(s?.name||'؟',s?.dept||'', 'sm')}
+            <div style="flex:1;min-width:0">
+              <b>${esc(tdef(t.dept,t.key)?.t||t.title||t.key)}</b>
+              <div class="mu">${esc(s?.name||'؟')} · ${esc(t.dept)}${t.workType?' · '+esc(t.workType):''}</div>
+            </div>
+          </div>
+          <div class="box">${Object.entries(t.data||{}).map(([k,v])=>`<b>${esc(k)}:</b> ${esc(v)}`).join('<br>')}${externalAttachment}${localAttachments}</div>
+          <div class="row"><input id="sc-${t.id}" type="number" min="0" max="100" placeholder="التقييم (0-100)" style="width:120px"><input id="fb-${t.id}" placeholder="ملاحظات المدير (اختياري)" style="flex:1;min-width:160px"><button class="btn sm" onclick="grade('${t.id}','approved')">${ICONS.check} اعتماد</button><button class="btn o sm" onclick="grade('${t.id}','needs_revision')">تحتاج مراجعة</button></div>
+        </div>`;
+      }).join('')
+    : emptyState(ICONS.emptyTasks,'لا توجد مهام بانتظار المراجعة','عندما يرسل الأعضاء أعمالهم، ستظهر هنا للمراجعة والاعتماد.');
+
+  const membersTable=DB.students.filter(s=>(!adDept||s.dept===adDept)&&(!acls||s.cls===acls)).length
+    ? `<div class="tw"><table><thead><tr><th>الاسم</th><th>الشعبة</th><th>القسم</th><th>المعتمدة</th><th></th></tr></thead><tbody>${DB.students.filter(s=>(!adDept||s.dept===adDept)&&(!acls||s.cls===acls)).map(s=>`<tr><td><div class="td-user">${avatarFor(s.name,s.dept,'sm')}<span>${esc(s.name)}</span></div></td><td>${esc(s.cls)||'-'}</td><td>${esc(s.dept)}</td><td>${DB.tasks.filter(t=>t.sid===s.id&&t.status==='approved').length}</td><td><button class="btn o sm" onclick="stuForm('${s.id}')">تعديل</button> <button class="btn d sm" onclick="delStu('${s.id}')">حذف</button></td></tr>`).join('')}</tbody></table></div>`
+    : emptyState(ICONS.user,'لا يوجد أعضاء مطابقون للتصفية','جرّب تغيير فلتر القسم أو الشعبة لعرض المزيد من الأعضاء.');
+
+  return`<div class="card"><div class="row" style="align-items:center"><h2 style="margin:0">مراجعة المهام المرسلة (${pend.length})</h2>${pend.length?`<div class="row" style="margin:0"><button class="btn sm" onclick="confirmGradeAll('approved')">اعتماد الكل</button><button class="btn o sm" onclick="confirmGradeAll('needs_revision')">إعادة الكل للمراجعة</button></div>`:''}</div>${pendList}</div>
+<div class="card"><h2>أعضاء المكاتب</h2><div class="filters"><select onchange="adDept=this.value;acls='';render()"><option value="">كل الأقسام</option>${DEPTS.map(d=>`<option ${d===adDept?'selected':''}>${d}</option>`).join('')}</select><select onchange="acls=this.value;render()"><option value="">كل الشعب</option>${[...new Set(DB.students.filter(s=>!adDept||s.dept===adDept).map(s=>s.cls).filter(Boolean))].map(c=>`<option ${c===acls?'selected':''}>${esc(c)}</option>`).join('')}</select></div>${membersTable}</div>
+<div class="card"><h2>أدوات المدير</h2><div class="row" style="margin-bottom:14px"><button class="btn" onclick="taskNew()">+ مهمة جديدة</button><button class="btn g" onclick="annNew()">${ICONS.megaphone} إعلان</button><button class="btn o" onclick="go('chat')">${ICONS.chat} دردشة المكاتب</button></div><h2>إدارة البيانات</h2><div class="row"><button class="btn o" onclick="exportData()">نسخة JSON</button><button class="btn o" onclick="importData()">استعادة JSON</button><button class="btn o" onclick="exportCsv()">تصدير CSV</button><button class="btn o" onclick="print()">طباعة</button><button class="btn d" onclick="resetAll()">إعادة ضبط الشركة</button></div></div>`;
+}
 
 function grade(id,status){const t=DB.tasks.find(x=>x.id===id);if(!t)return;t.status=status;t.seen=false;t.feedback=$('#fb-'+id).value.trim();t.score=$('#sc-'+id)?.value||'';if(status==='approved')fx(t);save();render();toast(status==='approved'?'تم اعتماد المهمة':'تم إرسال المهمة للمراجعة',status==='approved'?'s':'e');beep(status==='approved')}
 function confirmGradeAll(status){const count=DB.tasks.filter(t=>t.status==='pending').length;if(!count)return;const label=status==='approved'?'اعتماد':'إعادة للمراجعة';modal(`<h2>${label} جميع المهام؟</h2><p>سيتم تطبيق القرار على ${count} مهمة بانتظار المراجعة.</p><div class="acts"><button class="btn ${status==='approved'?'':'d'}" onclick="gradeAll('${status}')">${label}</button><button class="btn o" onclick="closeModal()">إلغاء</button></div>`)}
