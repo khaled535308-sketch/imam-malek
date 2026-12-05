@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الشركة الافتراضية التفاعلية</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<style>
+:root{--pri:#1f2a44;--pri2:#2e3d63;--bg:#f6f4ef;--sf:#fffdf9;--tx:#1c1f26;--mu:#6f6b63;--bd:#e6e1d6;--ac:#8f6f3a;--ok:#059669;--no:#dc2626;--sub:#f0f2f5;--r:12px;font-family:'Tajawal','Cairo',sans-serif;box-sizing:border-box;color-scheme:light}
+html[data-theme="dark"]{--pri:#4a5d8f;--pri2:#5c70a6;--bg:#12151c;--sf:#1b1f29;--tx:#ece8df;--mu:#a29d92;--bd:#2d3240;--ac:#a8844c;--sub:#232b36;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pri:#4a5d8f;--pri2:#5c70a6;--bg:#12151c;--sf:#1b1f29;--tx:#ece8df;--mu:#a29d92;--bd:#2d3240;--ac:#a8844c;--sub:#232b36;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--tx);line-height:1.6;font-size:15px;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+/* كبسات 3D ثلاثية الأبعاد */
+.btn{
+  position:relative;background:linear-gradient(180deg,var(--pri2),var(--pri));color:#fff;border:1px solid #ffffff26;
+  border-radius:10px;padding:9px 18px;cursor:pointer;font-weight:700;
+  transition:transform .14s cubic-bezier(.22,1,.36,1),box-shadow .14s cubic-bezier(.22,1,.36,1),filter .14s;
+  box-shadow:0 5px 0 #0d1322,0 10px 18px #161f362e,inset 0 1px 0 #ffffff44;
+  transform:translateY(-2px);min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 7px 0 #0d1322,0 14px 24px #161f363d,inset 0 1px 0 #ffffff55;filter:brightness(1.04)}
+.btn:active{transform:translateY(3px) scale(.985);box-shadow:0 1px 0 #0d1322,0 3px 8px #161f3622,inset 0 2px 5px #0004}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:translateY(1px);box-shadow:0 2px 0 #0d132266}
+
+.btn.g{background:linear-gradient(180deg,#a68246,var(--ac));box-shadow:0 5px 0 #5b441e,0 10px 18px #8f6f3a33,inset 0 1px 0 #ffffff44}
+.btn.g:hover{box-shadow:0 7px 0 #5b441e,0 14px 24px #8f6f3a44,inset 0 1px 0 #ffffff55}
+.btn.g:active{box-shadow:0 1px 0 #5b441e,inset 0 2px 5px #0004}
+
+.btn.d{background:linear-gradient(180deg,#ef4444,var(--no));box-shadow:0 5px 0 #7f1d1d,0 10px 18px #dc262633,inset 0 1px 0 #ffffff44}
+.btn.d:hover{box-shadow:0 7px 0 #7f1d1d,0 14px 24px #dc262644,inset 0 1px 0 #ffffff55}
+.btn.d:active{box-shadow:0 1px 0 #7f1d1d,inset 0 2px 5px #0004}
+
+.btn.o{background:linear-gradient(180deg,var(--sf),var(--sub));color:var(--tx);border:1px solid var(--bd);box-shadow:0 4px 0 #0000001a,0 6px 12px #00000012,inset 0 1px 0 #ffffff66}
+.btn.o:hover{border-color:var(--ac);box-shadow:0 6px 0 #00000022,0 10px 16px #0000001a,inset 0 1px 0 #ffffff88}
+.btn.o:active{transform:translateY(2px) scale(.985);box-shadow:0 1px 0 #0000001a}
+
+.sm{padding:5px 12px;font-size:.82rem;min-height:34px;border-radius:8px;box-shadow:0 3px 0 #0d1322,0 6px 12px #161f3622,inset 0 1px 0 #ffffff3d}
+.sm:hover{box-shadow:0 5px 0 #0d1322,0 8px 16px #161f3630,inset 0 1px 0 #ffffff55}
+.sm:active{box-shadow:0 1px 0 #0d1322}
+.btn.o.sm{box-shadow:0 3px 0 #00000016,0 4px 8px #00000010}
+.btn.g.sm{box-shadow:0 3px 0 #5b441e,0 6px 12px #8f6f3a2b}
+.btn.d.sm{box-shadow:0 3px 0 #7f1d1d,0 6px 12px #dc26262b}
+
+.side{position:fixed;top:0;right:0;bottom:0;width:255px;background:#161f36;color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 0 18px;display:flex;flex-direction:column;z-index:10;box-shadow:-10px 0 30px #0002}
+.logo{padding:0 18px 16px;border-bottom:1px solid #b08d5755;margin-bottom:10px}
+.logo b{font-family:'Cairo',serif;display:block;font-size:1.1rem;color:#e8d5ae;line-height:1.35}
+.logo small{color:#ffffff99;font-size:.75rem}
+.nav button{display:flex;gap:10px;align-items:center;width:calc(100% - 16px);margin:3px 8px;background:linear-gradient(180deg,#ffffff0d,#ffffff05);border:1px solid #ffffff12;border-right:3px solid transparent;border-radius:9px;color:#ffffffcc;padding:10px 14px;text-align:right;cursor:pointer;transition:all .16s;box-shadow:0 3px 0 #0b101d;min-height:44px}
+.nav button:hover{background:#ffffff19;transform:translateY(-2px);box-shadow:0 5px 0 #0b101d,0 8px 14px #0004}
+.nav button:active{transform:translateY(2px);box-shadow:0 1px 0 #0b101d}
+.nav button.on{background:linear-gradient(180deg,#c9a96e26,#c9a96e14);color:#e8d5ae;font-weight:700;border-right-color:#c9a96e;box-shadow:0 3px 0 #0b101d,inset 0 0 0 1px #c9a96e44}
+.nav i{font-style:normal;width:22px;text-align:center;filter:grayscale(1) brightness(1.7);opacity:.85}
+.who{margin-top:auto;padding:14px 20px;border-top:1px solid #b08d5755;font-size:.85rem}
+.who span{display:block;color:#ffffff99;font-size:.78rem}
+
+.main{margin-right:255px;padding:24px 32px 40px;max-width:1160px;perspective:1400px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.top h1{font-family:'Cairo',serif;font-size:1.75rem;font-weight:700;color:var(--tx)}
+.sp{margin-right:auto;display:flex;gap:8px;flex-wrap:wrap}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:0 2px 6px #1c1f260c;animation:up2 .35s ease backwards;position:relative;overflow:hidden;transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .18s ease-out,box-shadow .24s ease}
+.card h2{font-family:'Cairo',serif;font-size:1.2rem;font-weight:700;color:var(--tx);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px}
+.stat{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;text-align:center;box-shadow:0 4px 0 #00000010,0 6px 14px #1c1f260c;border-top:3px solid var(--ac);animation:up2 .35s ease backwards;transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .18s ease-out,box-shadow .24s ease}
+.stat b{display:block;font-family:'Cairo',serif;font-size:1.95rem;color:var(--tx);font-weight:700}.stat span{color:var(--mu);font-size:.85rem}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.86rem}
+input,select,textarea{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--pri)}
+textarea{resize:vertical;min-height:90px}
+
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:var(--r);background:var(--sf)}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th{background:var(--sub);color:var(--mu);text-align:right;padding:10px 14px;font-size:.8rem;font-weight:700}
+td{padding:10px 14px;border-top:1px solid var(--bd);font-size:.9rem}
+.st{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.75rem;font-weight:600;background:#e0f2fe;color:#0369a1}
+.st.pending,.st.sent{background:#fef3c7;color:#b45309}.st.approved,.st.reviewed{background:#d1fae5;color:#047857}.st.needs_revision{background:#fee2e2;color:#b91c1c}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.mu{color:var(--mu);font-size:.85rem}
+.msg{border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:10px;background:var(--sf);cursor:pointer;transition:all .18s;box-shadow:0 3px 0 #00000012;transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
+.msg:hover,.msg.on{border-color:var(--pri);box-shadow:0 6px 0 #1f2a4433,0 14px 28px #161f3620}
+.msg .pv{color:var(--mu);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.box{background:var(--sub);padding:12px;border-radius:8px;margin:10px 0}
+.reply{border-right:3px solid var(--ac);padding-right:12px;margin-top:12px}
+.warn{background:#fef3c7;color:#92400e;padding:10px 12px;border-radius:8px;font-size:.85rem;margin:10px 0}
+.empty{padding:28px;text-align:center;color:var(--mu)}
+
+/* واجهة الدردشة الحية بين المدير وجميع المكاتب */
+.chat-layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:14px;align-items:stretch}
+.office-list{display:flex;flex-direction:column;gap:8px;max-height:460px;overflow-y:auto;padding-left:2px}
+.office-btn{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;
+  padding:10px 13px;border-radius:10px;border:1px solid var(--bd);
+  background:linear-gradient(180deg,var(--sf),var(--sub));cursor:pointer;text-align:right;font-weight:600;
+  box-shadow:0 4px 0 #00000016;transform:translateY(-1px);transition:all .14s;min-height:44px;font-size:.88rem
+}
+.office-btn:hover{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 6px 0 #00000020,0 10px 18px #00000014}
+.office-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #00000016}
+.office-btn.active{
+  background:linear-gradient(180deg,var(--pri2),var(--pri));color:#fff;border-color:var(--pri);
+  box-shadow:0 4px 0 #0d1322,0 8px 16px #161f362e
+}
+.chat-panel{display:flex;flex-direction:column;min-height:450px}
+.chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--bd);margin-bottom:12px}
+.chat-feed{flex:1;max-height:390px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:6px 2px 12px}
+.bubble{max-width:82%;padding:10px 14px;border-radius:14px;background:var(--sub);border:1px solid var(--bd);box-shadow:0 3px 0 #00000012;word-break:break-word}
+.bubble.mine{align-self:flex-start;background:linear-gradient(180deg,var(--pri2),var(--pri));color:#fff;border-color:var(--pri);box-shadow:0 3px 0 #0d1322}
+.bubble .meta{display:flex;justify-content:space-between;gap:10px;font-size:.74rem;opacity:.82;margin-bottom:4px}
+.bubble .txt{white-space:pre-wrap;font-size:.93rem}
+.chat-form{display:flex;gap:8px;align-items:flex-end;margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)}
+.chat-form textarea{min-height:46px;max-height:120px;flex:1;margin:0}
+
+.ov{position:fixed;inset:0;background:#0008;display:none;place-items:center;z-index:100;padding:12px;backdrop-filter:blur(5px)}
+.ov.open{display:grid;animation:fade .25s}
+.modal{background:var(--sf);border-radius:14px;padding:24px;max-width:460px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 28px 70px #0005,0 8px 18px #161f3645;transform-style:preserve-3d}
+.ov.open .modal{animation:modal3d .38s cubic-bezier(.16,.85,.32,1.2)}
+.modal h2{font-family:'Cairo',serif;color:var(--tx);margin-bottom:8px;font-size:1.35rem}
+.acts{display:flex;gap:8px;margin-top:16px}.acts .btn{flex:1}
+.toast{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--pri);color:#fff;padding:10px 20px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:200;box-shadow:0 4px 12px #0003}
+.toast.show{opacity:1}
+.bar{height:8px;background:var(--sub);border-radius:6px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--ac);transform-origin:right;animation:grow 1s .15s ease backwards}
+.hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#161f36,#2a3658);color:#fff;border:1px solid #b08d5770;box-shadow:0 10px 30px #161f3640}
+.hero h2{font-family:'Cairo',serif;font-size:1.45rem;border:0;margin-bottom:4px}
+@keyframes up2{from{opacity:0;transform:translateY(8px)}}
+@keyframes modal3d{from{opacity:0;transform:perspective(800px) translateY(24px) rotateX(-10deg) scale(.94)}to{opacity:1;transform:perspective(800px) translateY(0) rotateX(0) scale(1)}}
+@keyframes fade{from{opacity:0}}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;transform:none!important}}
+
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters input,.filters select{width:auto;min-width:150px}
+.unread-dot{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#c9a96e;color:#161f36;font-size:.72rem;font-weight:700}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.task-card.overdue{border-right:3px solid var(--no)}
+.quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.quick-action{
+  min-height:96px;text-align:center;border:1px solid var(--bd);border-radius:var(--r);
+  background:linear-gradient(180deg,var(--sf),var(--sub));cursor:pointer;padding:12px;
+  transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
+  box-shadow:0 5px 0 #00000018,0 10px 18px #161f3614,inset 0 1px 0 #ffffff66;
+  transform:translateY(-2px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px
+}
+.quick-action:hover{border-color:var(--ac);transform:translateY(-4px);box-shadow:0 7px 0 #00000022,0 14px 24px #161f3622,inset 0 1px 0 #ffffff88}
+.quick-action:active{transform:translateY(2px) scale(.985);box-shadow:0 1px 0 #00000018}
+.quick-action b{display:block;font-size:1.55rem;line-height:1.2}
+.quick-action span{color:var(--mu);font-size:.85rem;font-weight:600}
+.deadline-callout{border-inline-start:4px solid var(--ac);background:var(--sub);padding:12px 14px;border-radius:6px;margin-bottom:14px}
+.deadline-callout.danger{border-inline-start-color:var(--no)}
+.workspace-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.workspace-actions .quick-action{min-height:86px}
+.workspace-table td{vertical-align:top}
+.workspace-table details{min-width:170px}
+.workspace-table summary{cursor:pointer;color:var(--pri);font-weight:600}
+.workspace-table details div{padding-top:5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.workspace-table .done-row{opacity:.68}
+.free-submit{border-inline-start:4px solid var(--ac)}
+.workspace-intro{display:flex;align-items:center;gap:14px}
+.workspace-intro .workspace-mark{font-size:2rem}
+.attachment-box{border:1px dashed var(--ac);border-radius:8px;padding:12px;background:var(--sub);margin:10px 0}
+.attachment-box input[type=file]{border:0;padding:4px;background:transparent}
+.attachment-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.attachment-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--bd);border-radius:999px;padding:5px 9px;background:var(--sf);font-size:.78rem;max-width:100%}
+.file-drop-hint{color:var(--mu);font-size:.78rem}
+
+@media(max-width:860px){
+ .chat-layout{grid-template-columns:1fr}
+ .office-list{flex-direction:row;overflow-x:auto;padding-bottom:4px;max-height:none}
+ .office-btn{min-width:165px;flex-shrink:0}
+}
+@media(max-width:760px){
+ .side{top:auto;left:0;right:0;width:auto;height:auto;flex-direction:row;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid #ffffff26}
+ .logo,.who{display:none}.nav{display:flex;width:100%;overflow-x:auto}
+ .nav button{flex-direction:column;gap:0;margin:0 2px;padding:6px 10px;font-size:.7rem;border-right:0;border-top:3px solid transparent;min-width:66px;justify-content:center;box-shadow:none}
+ .nav button.on{border-top-color:var(--ac)}
+ .main{margin-right:0;padding:16px 14px 90px}
+ .top h1{flex:1 1 100%;font-size:1.35rem}
+ .sp{width:100%;margin:0}.sp .btn{flex:1}
+ .filters>*{flex:1 1 calc(50% - 8px);min-width:0!important;width:100%!important}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .toast{bottom:calc(68px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 24px);text-align:center}
+ .modal{padding:18px;max-height:82vh}
+ .acts{position:sticky;bottom:-18px;background:var(--sf);padding-top:10px}
+ .workspace-actions{grid-template-columns:repeat(2,minmax(1fr))}
+}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.quick-actions{grid-template-columns:1fr}.quick-action{min-height:76px}}
+@media print{.side,.sp,.btn,.acts,.chat-form{display:none!important}.main{margin:0;padding:0}}
+</style>
+</head>
+<body>
+<aside class="side">
+  <div class="logo"><b>🏢 الشركة الافتراضية التفاعلية</b><small>بيئة عمل تطبيقية</small></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="who" id="who"></div>
+</aside>
+<main class="main">
+  <div class="top"><h1 id="title"></h1><span class="st" id="dept" style="display:none"></span>
+    <div class="sp">
+      <button class="btn o sm" id="profBtn" onclick="profile()" style="display:none">👤 ملفي</button>
+      <button class="btn o sm" id="themeBtn" title="تبديل الوضع" aria-label="تبديل الوضع"></button>
+      <button class="btn o sm" id="soundBtn" title="تبديل المؤثرات الصوتية" aria-label="تبديل المؤثرات الصوتية"></button>
+      <button class="btn sm" id="authBtn"></button>
+    </div>
+  </div>
+  <div id="view"></div>
+</main>
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr-only" id="liveStatus" role="status" aria-live="polite"></div>
+
+<script>
+const SUPABASE_URL="https://lpqrtxpkamtottnnfgio.supabase.co";
+const SUPABASE_KEY="sb_publishable_gZwAzdeqS7sBNk-M1N3n2w_gbKn7n-8";
+let sb=null, cloudReady=false, base={}, rtChannel=null, lastWrite={};
+
+function initClient(){
+  if(window.supabase){
+    sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false}});
+    return {ok:true};
+  }
+  return {ok:false,reason:"لم يتم تحميل مكتبة Supabase"};
+}
+
+function clone(x){return x===undefined?undefined:JSON.parse(JSON.stringify(x))}
+function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+function isObj(x){return !!x&&typeof x==='object'&&!Array.isArray(x)}
+function merge(b,l,r){
+ if(same(b,l))return r; if(same(b,r))return l; if(same(l,r))return l;
+ if(typeof b==='number'&&typeof l==='number'&&typeof r==='number')return Math.round((r+(l-b))*100)/100;
+ if(Array.isArray(l)&&Array.isArray(r)){
+  const bm=new Map((b||[]).map(x=>[x.id,x])),lm=new Map(l.map(x=>[x.id,x])),out=new Map(r.map(x=>[x.id,x]));
+  lm.forEach((v,id)=>{if(!bm.has(id))out.set(id,v);else if(!same(bm.get(id),v)&&out.has(id))out.set(id,merge(bm.get(id),v,out.get(id)));});
+  bm.forEach((v,id)=>{if(!lm.has(id))out.delete(id);});
+  return [...out.values()];
+ }
+ if(isObj(l)&&isObj(r)){
+  const bb=isObj(b)?b:{},o={};
+  new Set([...Object.keys(l),...Object.keys(r),...Object.keys(bb)]).forEach(k=>{const v=merge(bb[k],l[k],r[k]);if(v!==undefined)o[k]=v});
+  return o;
+ }
+ return l;
+}
+
+async function uploadAtt(file){
+ const ext=(file.name.match(/\.[A-Za-z0-9]{1,8}$/)||[''])[0];
+ const path=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)+ext;
+ const {error}=await sb.storage.from('attachments').upload(path,file,{contentType:file.type||'application/octet-stream'});
+ if(error)throw error;
+ return sb.storage.from('attachments').getPublicUrl(path).data.publicUrl;
+}
+
+function cloudSave(){
+ if(!sb||!cloudReady)return;
+ const keys=[...new Set([...Object.keys(DB),...Object.keys(base)])].filter(k=>!same(DB[k],base[k]));
+ if(!keys.length)return;
+ keys.forEach(async k=>{
+   const snap=clone(DB[k]);
+   const {data,error}=await sb.from('kv').select('value,version').eq('key',k).maybeSingle();
+   if(error)return;
+   const merged=data?merge(base[k],snap,data.value):snap;
+   lastWrite[k]=JSON.stringify(merged);
+   if(merged===undefined){
+     if(data)await sb.from('kv').delete().eq('key',k).eq('version',data.version);
+   } else if(!data){
+     await sb.from('kv').insert({key:k,value:merged,version:1});
+   } else {
+     await sb.from('kv').update({value:merged,version:data.version+1,updated_at:new Date().toISOString()}).eq('key',k).eq('version',data.version);
+   }
+   base[k]=clone(merged);
+ });
+}
+
+function subscribeRealtime(){
+  if(!sb||rtChannel)return;
+  rtChannel=sb.channel('malek-live-sync')
+    .on('postgres_changes',{event:'*',schema:'public',table:'kv'},p=>{
+      const k=(p.new&&p.new.key)||(p.old&&p.old.key);
+      if(!k)return;
+      const v=p.eventType==='DELETE'?undefined:p.new.value;
+      if(v!==undefined&&JSON.stringify(v)===lastWrite[k])return;
+      const merged=v===undefined?undefined:merge(base[k],DB[k],v);
+      if(merged===undefined)delete DB[k]; else DB[k]=merged;
+      if(v===undefined)delete base[k]; else base[k]=clone(v);
+      scheduleRender();
+    }).subscribe();
+}
+
+async function cloudBoot(){
+  const init=initClient();
+  if(!init.ok){ cloudReady=true; restoreSession(); render(); return; }
+  try{
+    let r=await sb.from('kv').select('key,value'); if(r.error)throw r.error;
+    if(!r.data.length){
+      const seed=fresh();
+      await sb.from('kv').upsert(Object.entries(seed).map(([key,value])=>({key,value})),{onConflict:'key',ignoreDuplicates:true});
+      r=await sb.from('kv').select('key,value');
+    }
+    DB=fresh(); r.data.forEach(x=>{DB[x.key]=x.value});
+    if(!Array.isArray(DB.chats))DB.chats=[];
+    base=clone(DB); cloudReady=true; restoreSession(); subscribeRealtime(); render();
+  }catch(e){ console.error(e); cloudReady=true; restoreSession(); render(); }
+}
+
+const KEY="malek_simulation_v2", SES="malek_session_v2";
+const DIRECTOR='المدير';
+const DEPTS=['الإدارة العامة','المالية والمحاسبة','التسويق','المبيعات','الموارد البشرية','خدمة العملاء'];
+const ALL_ENTITIES=[DIRECTOR,...DEPTS];
+const ST={available:'متاحة',pending:'بانتظار التقييم',approved:'معتمدة',needs_revision:'تحتاج مراجعة',sent:'غير مقروءة',reviewed:'تم الرد',read:'مقروءة',overdue:'متأخرة'};
+const PRI={normal:'⚪ عادي',important:'🟡 مهم',urgent:'🔴 عاجل'};
+const TYPES={report:'تقرير رسمي',request:'طلب تعاون / مساعدة',inquiry:'استفسار',approval:'طلب اعتماد',referral:'إحالة'};
+const TASKS={
+'الإدارة العامة':[{k:'meeting',t:'اجتماع صباحي',d:'اعقد اجتماعاً وحدد الأهداف',f:['موضوع الاجتماع','الحضور','القرارات']},{k:'dist',t:'توزيع المهام',d:'وزّع المهام على الأقسام',f:['المهام الموزعة','ملاحظات']}],
+'المالية والمحاسبة':[{k:'inv',t:'إصدار فاتورة',d:'أصدر فاتورة لزبون',f:['اسم الزبون','المنتج','الكمية#','السعر#']},{k:'exp',t:'تسجيل مصاريف',d:'سجّل مصاريف اليوم',f:['البند','المبلغ#','ملاحظات']}],
+'التسويق':[{k:'post',t:'إعداد خطة نشر',d:'صمم خطة محتوى لمنتج أو خدمة',f:['المنصة','الفكرة','النص']}],
+'المبيعات':[{k:'sell',t:'تسجيل صفقة',d:'سجّل صفقة بيع لعميل',f:['اسم العميل','المنتج','الكمية#']},{k:'rep',t:'تقرير مبيعات أسبوعي',d:'يُرسل تلقائياً لقسم الإدارة العامة',f:['ملخص المبيعات','ملاحظات'],msg:'الإدارة العامة'}],
+'الموارد البشرية':[{k:'att',t:'تسجيل حضور',d:'سجّل حضور الفريق',f:['التاريخ','الحاضرون','الغائبون']}],
+'خدمة العملاء':[{k:'cmp',t:'حل شكوى',d:'عالج شكوى عميل (ويمكن إحالتها لقسم آخر)',f:['اسم العميل','الشكوى','الحل'],refer:true}]};
+
+const WS_CONFIG={
+'الإدارة العامة':[
+ {k:'meeting',label:'اجتماع ومحضر',icon:'🗓️',fields:[['attendees','الحضور','text'],['agenda','جدول الأعمال','textarea'],['minutes','القرارات والمحضر','textarea'],['date','التاريخ','date'],['status','الحالة','select',['مخطط','منعقد','مؤجل']]]},
+ {k:'decision',label:'قرار إداري',icon:'⚖️',fields:[['owner','المسؤول عن التنفيذ','text'],['date','تاريخ القرار','date'],['status','الحالة','select',['قيد التنفيذ','منفذ','مؤجل']],['notes','تفاصيل القرار','textarea']]},
+ {k:'delegation',label:'تكليف / تفويض',icon:'🧭',fields:[['owner','المكلّف','text'],['department','القسم','dept'],['due','موعد التسليم','date'],['status','الحالة','select',['جديد','قيد التنفيذ','مكتمل']],['notes','تعليمات','textarea']]},
+ {k:'goal',label:'هدف أسبوعي',icon:'🎯',fields:[['owner','المسؤول','text'],['target','النتيجة المطلوبة','text'],['due','موعد الإنجاز','date'],['status','الحالة','select',['لم يبدأ','قيد التنفيذ','مكتمل']]]}
+],
+'المالية والمحاسبة':[
+ {k:'journal',label:'قيد يومية',icon:'📒',fields:[['direction','نوع القيد','select',['إيراد','مصروف']],['account','الحساب / البند','text'],['amount','المبلغ (د.أ)','number'],['date','التاريخ','date'],['notes','البيان','textarea']]},
+ {k:'invoice',label:'فاتورة',icon:'🧾',fields:[['customer','العميل','text'],['amount','المبلغ (د.أ)','number'],['date','تاريخ الفاتورة','date'],['status','حالة السداد','select',['مستحقة','مدفوعة','متأخرة']],['notes','تفاصيل','textarea']]},
+ {k:'expense',label:'مصروف',icon:'💸',fields:[['category','بند المصروف','text'],['amount','المبلغ (د.أ)','number'],['date','التاريخ','date'],['notes','ملاحظات','textarea']]},
+ {k:'budget',label:'ميزانية',icon:'📊',fields:[['period','الفترة','text'],['target','المبلغ المعتمد (د.أ)','number'],['actual','الإنفاق الفعلي (د.أ)','number'],['date','تاريخ المراجعة','date'],['notes','ملاحظات','textarea']]}
+],
+'التسويق':[
+ {k:'campaign',label:'حملة تسويقية',icon:'📣',fields:[['audience','الجمهور المستهدف','text'],['channel','القناة','select',['إنستغرام','فيسبوك','تيك توك','البريد الإلكتروني','المدرسة / فعالية','أخرى']],['budget','الميزانية (د.أ)','number'],['start','تاريخ البدء','date'],['end','تاريخ الانتهاء','date'],['status','الحالة','select',['تخطيط','جاهزة','قيد التنفيذ','مكتملة']]]},
+ {k:'content',label:'محتوى / تقويم نشر',icon:'🗓️',fields:[['channel','القناة','text'],['date','موعد النشر','date'],['caption','الفكرة والنص','textarea'],['status','الحالة','select',['مسودة','للمراجعة','مجدول','منشور']]]}
+],
+'المبيعات':[
+ {k:'lead',label:'عميل محتمل / فرصة',icon:'🤝',fields:[['contact','بيانات التواصل','text'],['opportunity','الفرصة / المنتج','text'],['value','قيمة الفرصة (د.أ)','number'],['followUp','موعد المتابعة','date'],['stage','مرحلة البيع','select',['عميل محتمل','تم التواصل','عرض سعر','تفاوض','مغلقة - رابحة','مغلقة - خاسرة']],['notes','ملاحظات','textarea']]}
+],
+'الموارد البشرية':[
+ {k:'employee',label:'سجل موظف',icon:'👤',fields:[['role','الدور الوظيفي','text'],['startDate','تاريخ الانضمام','date'],['status','الحالة','select',['نشط','إجازة','موقوف']],['notes','ملاحظات السجل','textarea']]},
+ {k:'attendance',label:'حضور / غياب',icon:'✅',fields:[['date','التاريخ','date'],['status','الحالة','select',['حاضر','غائب','متأخر','إجازة']],['notes','ملاحظات','textarea']]},
+ {k:'leave',label:'طلب إجازة',icon:'🌿',fields:[['leaveType','نوع الإجازة','select',['سنوية','مرضية','طارئة','أخرى']],['date','تاريخ البداية','date'],['end','تاريخ العودة','date'],['status','حالة الطلب','select',['قيد المراجعة','معتمد','مرفوض']],['notes','سبب / ملاحظات','textarea']]},
+ {k:'evaluation',label:'تقييم موظف',icon:'📝',fields:[['date','تاريخ التقييم','date'],['score','التقييم (من 100)','number'],['notes','ملاحظات التقييم','textarea']]},
+ {k:'staffing',label:'احتياج توظيف',icon:'🧑‍💼',fields:[['role','المسمى المطلوب','text'],['count','عدد الشواغر','number'],['status','الحالة','select',['مقترح','موافق عليه','قيد الاستقطاب','مكتمل']],['notes','المهارات / المبررات','textarea']]}
+],
+'خدمة العملاء':[
+ {k:'ticket',label:'تذكرة / شكوى',icon:'🎧',fields:[['client','اسم العميل','text'],['priority','الأولوية','select',['عادية','مهمة','عاجلة']],['status','حالة التذكرة','select',['جديدة','قيد المعالجة','بانتظار العميل','محلولة']],['assigned','القسم المسؤول','dept'],['date','تاريخ الاستلام','date'],['resolution','ملاحظات الحل','textarea']]}
+]};
+
+const NAV=[
+  ['dashboard','🏠','لوحة التحكم'],
+  ['workspace','🏛️','مساحة القسم','s'],
+  ['tasks','📋','مهامي','s'],
+  ['chat','💬','الدردشة الحية'],
+  ['inbox','✉️','التقارير والمراسلات'],
+  ['reports','📊','تقاريري','s'],
+  ['ledger','📒','الحسابات','f'],
+  ['admin','🎓','لوحة المدير','t']
+];
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s), uid=()=>Math.random().toString(36).slice(2,11);
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+
+function fresh(){return{students:[],tasks:[],messages:[],chats:[],company:{budget:200}}}
+let DB;try{DB=JSON.parse(lsGet(KEY))||fresh()}catch(e){DB=fresh()}
+if(!Array.isArray(DB.chats))DB.chats=[];
+if(!DB.company)DB.company={budget:200};
+
+function save(){
+  lsSet(KEY,JSON.stringify(DB));
+  if(cloudReady){cloudSave();return true}
+  return true;
+}
+
+let user=null,page='dashboard',filter='all',openId=null,taskSearch='',taskFilter='all',priFilter='all',adDept='',acls='',chatPeer=DEPTS[0],chatAdminA=DIRECTOR,chatAdminB=DEPTS[0];
+
+function restoreSession(){
+  try{
+    const s=JSON.parse(lsGet(SES)||'null');
+    user=null;
+    if(s)user=s.t?{t:1}:{s:DB.students.find(x=>x.id===s.id)};
+    if(user&&!user.t&&!user.s)user=null;
+    if(user&&!user.t)chatPeer=DIRECTOR;
+  }catch(e){}
+}
+const isT=()=>user&&user.t, stu=()=>(user&&user.s?(DB.students.find(x=>x.id===user.s.id)||user.s):null), dept=()=>stu()?.dept;
+const myEntity=()=>isT()?DIRECTOR:(dept()||DEPTS[0]);
+
+const ATT_ACCEPT='.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv';
+const MAX_ATTACHMENT_SIZE=1024*1024;
+const MAX_ATTACHMENTS=3;
+
+async function readAttachmentFiles(input){
+ if(!input?.files?.length)return [];
+ const files=[...input.files].slice(0,MAX_ATTACHMENTS);
+ const out=[];
+ for(const file of files){
+  if(file.size>MAX_ATTACHMENT_SIZE){toast('الملف "'+file.name+'" أكبر من الحد المسموح 1 ميغابايت','e');continue}
+  let data;
+  try{
+    data = cloudReady&&sb ? await uploadAtt(file) : await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});
+  }catch(e){console.error(e);toast('تعذر رفع الملف "'+file.name+'"','e');continue}
+  out.push({name:file.name,type:file.type||'',size:file.size,data});
+ }
+ return out;
+}
+function fileIcon(name=''){
+ const n=name.toLowerCase();
+ if(/\.pptx?$/.test(n))return '📊'; if(/\.xlsx?$|\.csv$/.test(n))return '📈'; if(/\.docx?$|\.txt$/.test(n))return '📝'; if(/\.pdf$/.test(n))return '📕'; if(/\.(png|jpg|jpeg|gif|webp)$/.test(n))return '🖼️';
+ return '📎';
+}
+function attachmentMarkup(items){
+ if(!items?.length)return '';
+ return `<div class="attachment-list">${items.map(a=>`<a class="attachment-chip" href="${esc(a.data)}" download="${esc(a.name)}" title="تنزيل ${esc(a.name)}">${fileIcon(a.name)} ${esc(a.name)} ⬇️</a>`).join('')}</div>`;
+}
+function toast(m,type){const e=$('#toast');e.textContent=m;e.style.background=type==='e'?'var(--no)':type==='s'?'var(--ok)':'var(--pri)';e.classList.add('show');$('#liveStatus').textContent=m;clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2600)}
+function modal(h){modal.prev=document.activeElement;$('#modal').setAttribute('role','dialog');$('#modal').setAttribute('aria-modal','true');$('#modal').innerHTML=h;$('#ov').classList.add('open');requestAnimationFrame(()=>{$('#modal input:not([type="hidden"]),#modal textarea,#modal select,#modal button')?.focus()})}
+function closeModal(){const el=modal.prev;modal.taskKey=null;$('#ov').classList.remove('open');if(el&&typeof el.focus==='function')el.focus()}
+$('#ov').onclick=e=>{if(e.target.id==='ov')closeModal()};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('#ov').classList.contains('open'))closeModal();
+ if(e.key==='Enter'&&$('#ov').classList.contains('open')&&e.target.matches('#modal [data-f]')){const inputs=[...document.querySelectorAll('#modal [data-f]')];if(e.target===inputs[inputs.length-1]&&modal.taskKey)submitTask(modal.taskKey)}
+ if(e.key==='Tab'&&$('#ov').classList.contains('open')){const fs=[...$('#modal').querySelectorAll('button,input,select,textarea,a[href]')].filter(x=>!x.disabled);if(!fs.length)return;const first=fs[0],last=fs[fs.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+});
+
+const THEME_KEY='malek_theme_v2', SOUND_KEY='malek_sound_v2';
+const savedTheme=lsGet(THEME_KEY);if(savedTheme)document.documentElement.dataset.theme=savedTheme;
+let soundOn=lsGet(SOUND_KEY)!=='off';
+function updateThemeBtn(){const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);$('#themeBtn').textContent=dark?'☀️ فاتح':'🌙 ليلي';$('#themeBtn').setAttribute('aria-pressed',dark?'true':'false')}
+function updateSoundBtn(){$('#soundBtn').textContent=soundOn?'🔊 الصوت':'🔇 الصامت';$('#soundBtn').setAttribute('aria-pressed',soundOn?'true':'false')}
+$('#themeBtn').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=dark?'light':'dark';lsSet(THEME_KEY,r.dataset.theme);updateThemeBtn();toast(dark?'تم اختيار الوضع الفاتح':'تم اختيار الوضع الداكن','s')};
+$('#soundBtn').onclick=()=>{soundOn=!soundOn;lsSet(SOUND_KEY,soundOn?'on':'off');updateSoundBtn();toast(soundOn?'تم تشغيل المؤثرات':'تم إيقاف المؤثرات','s')};
+function beep(ok=true){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext,a=new C(),o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=ok?660:220;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.05,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.12);o.start();o.stop(a.currentTime+.12)}catch(e){}}
+updateThemeBtn();updateSoundBtn();
+
+function logout(){user=null;lsSet(SES,'null');location.href='index.html'}
+function go(p){page=p;openId=null;render()}
+function scheduleRender(){
+  clearTimeout(scheduleRender._t);
+  scheduleRender._t=setTimeout(function t(){
+    const a=document.activeElement,busy=$('#ov').classList.contains('open')||(a&&a.closest&&a.closest('#view')&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
+    if(busy){scheduleRender._t=setTimeout(t,2500);return}
+    render();
+  },250);
+}
+
+const unread=()=>user?DB.messages.filter(m=>m.to===myEntity()&&m.status==='sent').length:0;
+
+function render(){
+  if(!cloudReady){ $('#view').innerHTML='<div class="empty">⏳ جارٍ تحميل بيانات الشركة الافتراضية التفاعلية...</div>'; return; }
+  if(!user){ location.href='index.html'; return; }
+  const items=NAV.filter(n=>!n[3]||(n[3]==='t'?isT():n[3]==='f'?(isT()||dept()==='المالية والمحاسبة'):stu()));
+  if(!items.some(n=>n[0]===page))page='dashboard';
+  $('#nav').innerHTML=items.map(n=>`<button class="${n[0]===page?'on':''}" onclick="go('${n[0]}')"><i>${n[1]}</i>${n[2]}${n[0]==='inbox'&&unread()?` <b class="unread-dot">${unread()}</b>`:''}</button>`).join('');
+  $('#who').innerHTML=user?`<b>${isT()?'المدير':esc(stu().name)}</b><span>${isT()?'إدارة جميع المكاتب':esc(stu().dept)}</span>`:'<b>زائر</b><span>لم تسجل الدخول</span>';
+  $('#profBtn').style.display=stu()?'':'none';$('#authBtn').textContent=user?'تسجيل الخروج':'تسجيل الدخول';
+  const d=$('#dept');d.style.display=user?'':'none';d.textContent=isT()?'المدير':dept()||'';
+  $('#title').textContent=(NAV.find(n=>n[0]===page)||[])[2]||'';
+  $('#view').innerHTML=({dashboard:vDash,workspace:vWorkspace,tasks:vTasks,chat:vChat,inbox:vInbox,reports:vReports,ledger:vLedger,admin:vAdmin})[page]();
+  if(page==='chat'){const feed=$('#chatFeed');if(feed)feed.scrollTop=feed.scrollHeight;}
+  notify();
+}
+$('#authBtn').onclick=()=>user?logout():location.href='index.html';
+
+const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function notify(){if(!stu())return;const n=DB.tasks.filter(t=>t.sid===stu().id&&t.seen===false&&(t.status==='approved'||t.status==='needs_revision'));if(n.length){n.forEach(t=>t.seen=true);save();toast('🔔 تم تقييم '+n.length+' من مهامك','s')}}
+
+document.addEventListener('pointermove',e=>{
+  if(RM())return;
+  const c=e.target.closest?.('.card,.stat,.msg');
+  if(!c||c.classList.contains('hero'))return;
+  const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  c.style.setProperty('--tilt-y',(x*6).toFixed(2)+'deg');c.style.setProperty('--tilt-x',(-y*6).toFixed(2)+'deg');
+});
+document.addEventListener('pointerout',e=>{
+  const c=e.target.closest?.('.card,.stat,.msg');
+  if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--tilt-x','0deg');c.style.setProperty('--tilt-y','0deg')}
+});
+
+const guest=()=>`<div class="card empty">سجّل الدخول للمتابعة<br><br><button class="btn g" onclick="location.href='index.html'">تسجيل الدخول</button></div>`;
+const stat=(n,l)=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`;
+const today=()=>new Date().toISOString().slice(0,10),r2=x=>Math.round(x*100)/100;
+let msq='';
+const allT=d=>[...(TASKS[d]||[]),...(DB.custom||[]).filter(c=>c.dept===d)];
+const tdef=(d,k)=>allT(d).find(x=>x.k===k);
+const last=(sid,k)=>DB.tasks.filter(t=>t.sid===sid&&t.key===k).pop();
+const led=(t,n,a)=>(DB.led=DB.led||[]).push({id:uid(),t,n,a:r2(a),at:Date.now()});
+const deptOpts=sel=>DEPTS.map(d=>`<option ${d===sel?'selected':''}>${d}</option>`).join('');
+const okc=`<button class="btn o" onclick="closeModal()">إلغاء</button>`;
+const wsKinds=d=>WS_CONFIG[d]||[];
+const wsType=(d,k)=>wsKinds(d).find(x=>x.k===k);
+
+/* الدردشة الحية بين المدير وجميع الأقسام، وبين الأقسام وبعضها */
+function channelKey(a,b){
+  return [a,b].sort().join('::');
+}
+function normalizeChatChannel(m){
+  if(m.channel)return m.channel;
+  if(m.fromEntity&&m.toEntity)return channelKey(m.fromEntity,m.toEntity);
+  if(m.office)return channelKey(DIRECTOR,m.office);
+  return '';
+}
+function currentChatPair(){
+  if(isT()){
+    const a=ALL_ENTITIES.includes(chatAdminA)?chatAdminA:DIRECTOR;
+    let b=ALL_ENTITIES.includes(chatAdminB)?chatAdminB:DEPTS[0];
+    if(a===b)b=ALL_ENTITIES.find(x=>x!==a)||DEPTS[0];
+    return [a,b];
+  }
+  const me=myEntity();
+  const peers=ALL_ENTITIES.filter(x=>x!==me);
+  const peer=peers.includes(chatPeer)?chatPeer:DIRECTOR;
+  return [me,peer];
+}
+function selectChatPeer(target){
+  if(isT()){
+    chatAdminA=DIRECTOR;
+    chatAdminB=target;
+  }else{
+    chatPeer=target;
+  }
+  render();
+}
+function setAdminChatPair(a,b){
+  if(!isT())return;
+  chatAdminA=a;
+  chatAdminB=a===b?(ALL_ENTITIES.find(x=>x!==a)||DEPTS[0]):b;
+  render();
+}
+function sendLiveChat(){
+  if(!user)return;
+  const inp=$('#chatInput');
+  const txt=(inp?.value||'').trim();
+  if(!txt)return toast('اكتب رسالتك أولاً','e');
+  const [a,b]=currentChatPair();
+  const me=myEntity();
+  const toEntity=a===me?b:a;
+  const senderName=isT()?DIRECTOR:(stu()?.name+' ('+me+')');
+  const ch=channelKey(a,b);
+  if(!Array.isArray(DB.chats))DB.chats=[];
+  DB.chats.push({
+    id:uid(),
+    channel:ch,
+    fromEntity:me,
+    toEntity,
+    senderName,
+    text:txt,
+    at:Date.now()
+  });
+  save();
+  if(inp)inp.value='';
+  render();
+  beep(true);
+}
+function vChat(){
+  if(!user)return guest();
+  const me=myEntity();
+  const [a,b]=currentChatPair();
+  const ch=channelKey(a,b);
+  const msgs=(DB.chats||[]).filter(m=>normalizeChatChannel(m)===ch);
+
+  let sidebar='';
+  if(isT()){
+    const officeBtns=DEPTS.map(d=>{
+      const cKey=channelKey(DIRECTOR,d);
+      const cnt=(DB.chats||[]).filter(m=>normalizeChatChannel(m)===cKey).length;
+      const isAct=(a===DIRECTOR&&b===d)||(b===DIRECTOR&&a===d);
+      return `<button class="office-btn ${isAct?'active':''}" onclick="selectChatPeer('${esc(d)}')"><span>🏢 ${esc(d)}</span><span class="mu" style="color:inherit">${cnt}</span></button>`;
+    }).join('');
+
+    sidebar=`<div class="card" style="margin-bottom:0">
+      <h2>محادثات المدير</h2>
+      <div class="office-list">${officeBtns}</div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)">
+        <b style="font-size:.86rem">مراقبة محادثة بين قسمين:</b>
+        <label for="chat-a">الطرف الأول</label>
+        <select id="chat-a" onchange="setAdminChatPair(this.value,document.getElementById('chat-b').value)">${ALL_ENTITIES.map(x=>`<option ${x===a?'selected':''}>${esc(x)}</option>`).join('')}</select>
+        <label for="chat-b">الطرف الثاني</label>
+        <select id="chat-b" onchange="setAdminChatPair(document.getElementById('chat-a').value,this.value)">${ALL_ENTITIES.filter(x=>x!==a).map(x=>`<option ${x===b?'selected':''}>${esc(x)}</option>`).join('')}</select>
+      </div>
+    </div>`;
+  }else{
+    const peers=ALL_ENTITIES.filter(x=>x!==me);
+    sidebar=`<div class="card" style="margin-bottom:0">
+      <h2>قنوات التواصل</h2>
+      <p class="mu" style="margin-bottom:10px">تحدث مباشرة مع المدير أو مع أي قسم آخر:</p>
+      <div class="office-list">${peers.map(p=>{
+        const cKey=channelKey(me,p);
+        const cnt=(DB.chats||[]).filter(m=>normalizeChatChannel(m)===cKey).length;
+        const icon=p===DIRECTOR?'👔':'🏢';
+        return `<button class="office-btn ${b===p?'active':''}" onclick="selectChatPeer('${esc(p)}')"><span>${icon} ${esc(p)}</span><span class="mu" style="color:inherit">${cnt}</span></button>`;
+      }).join('')}</div>
+    </div>`;
+  }
+
+  const feedHtml=msgs.length
+    ? msgs.map(m=>{
+        const from=m.fromEntity||(m.senderRole==='director'?DIRECTOR:m.office);
+        const mine=from===me;
+        return `<div class="bubble ${mine?'mine':''}">
+          <div class="meta"><b>${esc(m.senderName||from)}</b><span>${new Date(m.at).toLocaleTimeString('ar-JO',{hour:'2-digit',minute:'2-digit'})}</span></div>
+          <div class="txt">${esc(m.text)}</div>
+        </div>`;
+      }).join('')
+    : `<div class="empty">لا توجد رسائل بعد بين <b>${esc(a)}</b> و<b>${esc(b)}</b>. ابدأ المحادثة الآن.</div>`;
+
+  const canSend=!isT()||(a===DIRECTOR||b===DIRECTOR);
+
+  return `<div class="card hero"><div style="flex:1">
+    <h2 style="color:#fff;border:0;margin:0">💬 الدردشة الحية — ${esc(a)} ↔ ${esc(b)}</h2>
+    <p>تواصل فوري ومباشر بين المدير وجميع الأقسام، وبين الأقسام وبعضها لتنسيق العمل اليومي.</p>
+  </div></div>
+  <div class="chat-layout">
+    ${sidebar}
+    <div class="card chat-panel" style="margin-bottom:0">
+      <div class="chat-head">
+        <div><b>${esc(a)} ↔ ${esc(b)}</b><div class="mu">${msgs.length} رسالة في هذه القناة</div></div>
+        <span class="st approved">متصل حي</span>
+      </div>
+      <div class="chat-feed" id="chatFeed">${feedHtml}</div>
+      ${canSend?`<div class="chat-form">
+        <textarea id="chatInput" placeholder="اكتب رسالتك هنا..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLiveChat()}"></textarea>
+        <button class="btn g" onclick="sendLiveChat()">إرسال ➤</button>
+      </div>`:`<div class="mu" style="padding-top:8px;border-top:1px solid var(--bd)">وضع المراقبة: اختر «المدير» كأحد الطرفين للمشاركة في المحادثة.</div>`}
+    </div>
+  </div>`;
+}
+
+function wsFieldHtml(f,i,values={}){
+ const [key,label,type,opts]=f,id='wsf'+i,val=values[key]??(type==='date'?today():'');
+ if(type==='textarea')return`<label for="${id}">${esc(label)}</label><textarea id="${id}">${esc(val)}</textarea>`;
+ if(type==='select'||type==='dept'){ const choices=type==='dept'?DEPTS:opts; return`<label for="${id}">${esc(label)}</label><select id="${id}">${choices.map(x=>`<option value="${esc(x)}" ${x===val?'selected':''}>${esc(x)}</option>`).join('')}</select>`; }
+ return`<label for="${id}">${esc(label)}</label><input id="${id}" type="${type}" value="${esc(val)}" ${type==='number'?'min="0" step="any"':''}>`;
+}
+function workspaceForm(id,kind){
+ const d=dept(),type=wsType(d,kind);if(!type)return;
+ const rec=id&&(DB.workspaces?.[d]||[]).find(x=>x.id===id);
+ if(id&&!rec)return toast('تعذر العثور على السجل','e');
+ const fields=type.fields.map((f,i)=>wsFieldHtml(f,i,rec?.data||{})).join('');
+ modal(`<h2>${id?'تعديل':'إضافة'} — ${esc(type.label)}</h2><label for="ws-title">عنوان السجل / الاسم</label><input id="ws-title" maxlength="120" value="${esc(rec?.title||'')}" placeholder="اكتب عنواناً واضحاً">
+${fields}<div class="attachment-box"><label for="workspace-files">مرفقات السجل من الجهاز</label><input id="workspace-files" type="file" multiple accept="${ATT_ACCEPT}">${rec?.attachments?.length?`<div class="attachment-list">${rec.attachments.map(a=>`<span class="attachment-chip">${fileIcon(a.name)} ${esc(a.name)}</span>`).join('')}</div>`:''}<div class="file-drop-hint">يمكنك إرفاق Word أو Excel أو PowerPoint أو PDF أو صورة.</div></div><div class="acts"><button class="btn g" onclick="saveWorkspaceRecord('${id||''}','${kind}')">حفظ</button>${okc}</div>`);
+}
+async function saveWorkspaceRecord(id,kind){
+ const d=dept(),type=wsType(d,kind),title=$('#ws-title').value.trim();if(!type||!title)return toast('يرجى كتابة عنوان السجل','e');
+ const values={};type.fields.forEach((f,i)=>{const e=$('#wsf'+i);values[f[0]]=e?e.value.trim():''});
+ const newAttachments=await readAttachmentFiles($('#workspace-files'));
+ DB.workspaces=DB.workspaces||{};DB.workspaces[d]=DB.workspaces[d]||[];
+ const rec=id&&DB.workspaces[d].find(x=>x.id===id);
+ if(rec){rec.title=title;rec.data=values;rec.attachments=[...(rec.attachments||[]),...newAttachments].slice(0,MAX_ATTACHMENTS);rec.updatedAt=Date.now()}
+ else{DB.workspaces[d].push({id:uid(),kind,title,data:values,attachments:newAttachments,done:false,createdAt:Date.now()});broadcastAdmin(d,kind,title,values)}
+ save();closeModal();render();toast(id?'تم تحديث السجل':'تم حفظ السجل','s');
+}
+function confirmWorkspaceDelete(id){ const rec=(DB.workspaces?.[dept()]||[]).find(x=>x.id===id);if(!rec)return; modal(`<h2>حذف هذا السجل؟</h2><p>سيُحذف «${esc(rec.title)}» نهائياً من مساحة القسم.</p><div class="acts"><button class="btn d" onclick="deleteWorkspaceRecord('${id}')">حذف السجل</button>${okc}</div>`); }
+function deleteWorkspaceRecord(id){ const rows=DB.workspaces?.[dept()]||[],next=rows.filter(x=>x.id!==id);if(next.length===rows.length)return; DB.workspaces[dept()]=next;save();closeModal();render();toast('تم حذف السجل','s'); }
+function toggleWorkspaceDone(id){ const rec=(DB.workspaces?.[dept()]||[]).find(x=>x.id===id);if(!rec)return; rec.done=!rec.done;rec.updatedAt=Date.now();save();render();toast(rec.done?'تم وضع علامة مكتمل':'أعيد السجل إلى قيد العمل','s'); }
+async function submitFreeWork(){
+ if(!stu())return;
+ const title=$('#free-title').value.trim(),workType=$('#free-type').value,details=$('#free-details').value.trim(),link=$('#free-link').value.trim();
+ if(!title||!details)return toast('يرجى كتابة عنوان العمل والتفاصيل','e');
+ if(link&&!/^https?:\/\//i.test(link))return toast('يجب أن يبدأ رابط المرفق بـ http:// أو https://','e');
+ const localAttachments=await readAttachmentFiles($('#free-files'));
+ const id=uid();
+ DB.tasks.push({id,sid:stu().id,dept:dept(),key:'free_'+id,title,workType,attachment:link,attachments:localAttachments,data:{'نوع العمل':workType,'التفاصيل':details},status:'pending',feedback:'',due:'',createdAt:Date.now()});
+ save();render();toast('تم إرسال عملك إلى المدير للمراجعة','s');beep(true);
+}
+function vWorkspace(){
+ if(!stu())return guest();
+ const d=dept(),kinds=wsKinds(d),rows=DB.workspaces?.[d]||[],done=rows.filter(x=>x.done).length;
+ const actions=`<div class="workspace-actions">${kinds.map(k=>`<button class="quick-action" onclick="workspaceForm('','${k.k}')"><b>${k.icon}</b><span>+ ${esc(k.label)}</span></button>`).join('')}</div>`;
+ let finance='';
+ if(d==='المالية والمحاسبة'){
+  const income=rows.reduce((n,r)=>n+(r.kind==='invoice'&&r.data?.status==='مدفوعة'?+r.data.amount||0:r.kind==='journal'&&r.data?.direction==='إيراد'?+r.data.amount||0:0),0);
+  const expense=rows.reduce((n,r)=>n+(r.kind==='expense'?+r.data?.amount||0:r.kind==='journal'&&r.data?.direction==='مصروف'?+r.data.amount||0:0),0);
+  const receivable=rows.reduce((n,r)=>n+(r.kind==='invoice'&&r.data?.status!=='مدفوعة'?+r.data.amount||0:0),0);
+  finance=`<div class="grid">${stat(r2(income)+' د.أ','إيراد محصل')}${stat(r2(expense)+' د.أ','مصروفات مسجلة')}${stat(r2(income-expense)+' د.أ','صافي القيود')}${stat(r2(receivable)+' د.أ','ذمم مستحقة')}${stat(r2(DB.company?.budget||0)+' د.أ','ميزانية الشركة')}</div>`;
+ }
+ const listing=rows.length?`<div class="card"><h2>سجلات مساحة القسم (${rows.length})</h2><div class="tw"><table class="workspace-table"><thead><tr><th>العنوان / النوع</th><th>تفاصيل السجل</th><th>الحالة</th><th>تاريخ التحديث</th><th>الإجراءات</th></tr></thead><tbody>${rows.slice().reverse().map(r=>{
+  const type=wsType(d,r.kind),entries=Object.entries(r.data||{}).filter(([,v])=>v!==''&&v!=null);
+  const stage=(r.data||{}).status||(r.data||{}).stage||(r.data||{}).priority||'—';
+  return`<tr class="${r.done?'done-row':''}"><td><b>${esc(r.title)}</b><div class="mu">${type?.icon||'📌'} ${esc(type?.label||r.kind)}</div></td><td><details><summary>عرض البيانات (${entries.length})</summary>${entries.map(([key,value])=>{const field=type?.fields.find(f=>f[0]===key);return`<div><b>${esc(field?.[1]||key)}:</b> ${esc(value)}</div>`}).join('')}${r.attachments?.length?attachmentMarkup(r.attachments):''}</details></td><td><span class="st ${r.done?'approved':'pending'}">${r.done?'مكتمل':esc(stage)}</span></td><td>${new Date(r.updatedAt||r.createdAt||Date.now()).toLocaleDateString('ar-JO')}</td><td><div class="row"><button class="btn o sm" onclick="workspaceForm('${r.id}','${r.kind}')">تعديل</button><button class="btn sm" onclick="toggleWorkspaceDone('${r.id}')">${r.done?'إعادة للمتابعة':'مكتمل ✓'}</button><button class="btn d sm" onclick="confirmWorkspaceDelete('${r.id}')">حذف</button></div></td></tr>`;
+ }).join('')}</tbody></table></div></div>`:'<div class="card empty">لا توجد سجلات بعد. ابدأ بأحد الإجراءات السريعة أعلاه.</div>';
+ return`<section class="card hero workspace-intro"><div class="workspace-mark">🏛️</div><div><h2 style="color:#fff;border:0;margin:0">مساحة ${esc(d)}</h2><p>أدوات تطبيقية لتنظيم العمل والتعاون داخل القسم.</p></div></section>
+<div class="grid">${stat(rows.length,'إجمالي السجلات')}${stat(rows.length-done,'قيد المتابعة')}${stat(done,'مكتملة')}</div>
+<section class="card"><h2>إجراءات القسم</h2>${actions}</section>${finance}${listing}
+<section class="card free-submit"><h2>✉️ إرسال عمل تطبيقي إلى المدير</h2><p class="mu">قدّم تقريراً أو خطة أو ملفاً تطبيقياً ليقوم المدير بمراجعته واعتماده.</p>
+<div class="grid" style="margin-top:8px"><div><label for="free-title">عنوان العمل</label><input id="free-title" maxlength="120" placeholder="مثال: خطة تشغيلية للربع الأول"></div><div><label for="free-type">نوع العمل</label><select id="free-type">${['تقرير','خطة','دراسة','تحليل','عرض تقديمي','أخرى'].map(x=>`<option>${x}</option>`).join('')}</select></div></div>
+<label for="free-details">التفاصيل</label><textarea id="free-details" placeholder="اكتب وصف العمل والنتائج أو التوصيات"></textarea><label for="free-link">رابط مرفق (اختياري)</label><input id="free-link" type="url" placeholder="https://...">
+<div class="attachment-box"><label for="free-files">مرفقات من الجهاز</label><input id="free-files" type="file" multiple accept="${ATT_ACCEPT}"><div class="file-drop-hint">PDF، Word، Excel، PowerPoint أو صور — حتى 1 ميغابايت لكل ملف، و3 ملفات كحد أقصى.</div></div>
+<button class="btn g" style="margin-top:12px" onclick="submitFreeWork()">إرسال للمراجعة</button></section>`;
+}
+
+function fx(t){const d=t.data||{},n=k=>+d[k]||0,c=DB.company;
+ if(t.key==='inv'&&n('الكمية')*n('السعر')>0){const a=n('الكمية')*n('السعر');c.budget=r2(c.budget+a);led('in','فاتورة: '+d['اسم الزبون'],a)}
+ if(t.key==='exp'&&n('المبلغ')>0){c.budget=r2(c.budget-n('المبلغ'));led('out','مصروف: '+d['البند'],n('المبلغ'))}}
+
+function broadcastAdmin(d,kind,title,v){
+ if(d!=='الإدارة العامة'||!['decision','meeting'].includes(kind))return;
+ const m=kind==='meeting';
+ const body=(m?['التاريخ: '+(v.date||'-'),'الحالة: '+(v.status||'-'),'الحضور: '+(v.attendees||'-'),'جدول الأعمال: '+(v.agenda||'-')]:['تاريخ القرار: '+(v.date||'-'),'المسؤول عن التنفيذ: '+(v.owner||'-'),'الحالة: '+(v.status||'-'),'التفاصيل: '+(v.notes||'-')]).join('\n');
+ DEPTS.filter(x=>x!==d).forEach(x=>sendRaw(x,m?'request':'report','important',(m?'دعوة اجتماع: ':'قرار إداري: ')+title,body));
+}
+function boardH(){const rows=(DB.workspaces?.['الإدارة العامة']||[]).filter(r=>r.kind==='decision'||r.kind==='meeting').slice().reverse().slice(0,5);if(!rows.length)return '';return`<div class="card"><h2>📌 قرارات واجتماعات الإدارة العامة</h2>${rows.map(r=>{const d=r.data||{},m=r.kind==='meeting';return`<div style="padding:8px 0;border-bottom:1px solid var(--bd)"><div class="row"><b>${m?'🗓️':'⚖️'} ${esc(r.title)}</b><span class="st ${r.done?'approved':'pending'}">${esc(d.status||(m?'اجتماع':'قرار'))}</span></div><div class="mu">${m?'اجتماع':'قرار إداري'}${d.date?' · '+esc(d.date):''}</div></div>`}).join('')}</div>`}
+function vLedger(){const L=DB.led||[],s=t=>r2(L.filter(x=>x.t===t).reduce((a,x)=>a+x.a,0)),i=s('in'),o=s('out');
+return`<div class="grid">${stat(i+' د.أ','الإيرادات')}${stat(o+' د.أ','المصروفات')}${stat(r2(i-o)+' د.أ',i>=o?'صافي الفائض':'صافي العجز')}${stat(DB.company.budget+' د.أ','ميزانية الشركة')}</div><div class="card"><h2>دفتر الحسابات</h2><div class="tw"><table><thead><tr><th>التاريخ</th><th>البند</th><th>النوع</th><th>المبلغ</th></tr></thead><tbody>${L.slice().reverse().map(x=>`<tr><td>${new Date(x.at).toLocaleDateString('ar')}</td><td>${esc(x.n)}</td><td>${x.t==='in'?'إيراد':'مصروف'}</td><td style="color:var(--${x.t==='in'?'ok':'no'})">${x.t==='in'?'+':'-'}${x.a}</td></tr>`).join('')||'<tr><td colspan=4 class=empty>لا قيود بعد</td></tr>'}</tbody></table></div></div>`}
+function annH(){const a=(DB.ann||[]).slice(-3).reverse();return a.length?`<div class="card"><h2>📢 إعلانات</h2>${a.map(x=>`<div class="row" style="padding:5px 0"><span>${esc(x.t)}</span>${isT()?`<button class="btn d sm" onclick="delAnn('${x.id}')">حذف</button>`:`<span class="mu">${new Date(x.at).toLocaleDateString('ar')}</span>`}</div>`).join('')}</div>`:''}
+function delAnn(id){DB.ann=DB.ann.filter(y=>y.id!==id);save();render()}
+function annNew(){modal(`<h2>إعلان جديد</h2><textarea id="at"></textarea><div class="acts"><button class="btn g" onclick="saveAnn()">نشر</button>${okc}</div>`)}
+function saveAnn(){const t=$('#at').value.trim();if(!t)return toast('اكتب الإعلان','e');(DB.ann=DB.ann||[]).push({id:uid(),t,at:Date.now()});save();closeModal();render();toast('تم النشر','s')}
+function taskNew(){modal(`<h2>مهمة جديدة</h2><label>القسم</label><select id="td">${deptOpts()}</select><label>العنوان</label><input id="tt"><label>الوصف</label><input id="tx"><label>آخر موعد (اختياري)</label><input id="tu" type="date"><div class="attachment-box"><label for="task-files">مرفقات المهمة من الجهاز</label><input id="task-files" type="file" multiple accept="${ATT_ACCEPT}"><div class="file-drop-hint">PDF، Word، Excel، PowerPoint، نصوص أو صور — حتى 1 ميغابايت لكل ملف، و3 ملفات كحد أقصى.</div></div><div class="acts"><button class="btn" onclick="saveTask()">حفظ</button>${okc}</div>`)}
+async function saveTask(){const t=$('#tt').value.trim();if(!t)return toast('اكتب العنوان','e');const attachments=await readAttachmentFiles($('#task-files'));(DB.custom=DB.custom||[]).push({k:uid(),dept:$('#td').value,t,d:$('#tx').value.trim(),f:['الإجابة'],due:$('#tu').value,attachments});save();closeModal();render();toast('تمت إضافة المهمة','s')}
+function stuForm(id){const s=DB.students.find(x=>x.id===id);modal(`<h2>تعديل عضو فريق</h2><label>الاسم</label><input id="sn" value="${esc(s.name)}"><label>القسم</label><select id="sd">${deptOpts(s.dept)}</select><label>الشعبة / المجموعة</label><input id="sc" value="${esc(s.cls)}"><div class="acts"><button class="btn" onclick="saveStu('${id}')">حفظ</button>${okc}</div>`)}
+function saveStu(id){const s=DB.students.find(x=>x.id===id);Object.assign(s,{name:$('#sn').value.trim()||s.name,dept:$('#sd').value,cls:$('#sc').value.trim()});save();closeModal();render()}
+function delStu(id){modal(`<h2>حذف العضو</h2><p>سيُحذف العضو وكل مهامه.</p><div class="acts"><button class="btn d" onclick="doDel('${id}')">حذف</button>${okc}</div>`)}
+function doDel(id){DB.students=DB.students.filter(x=>x.id!==id);DB.tasks=DB.tasks.filter(x=>x.sid!==id);save();closeModal();render()}
+function profile(){const s=stu();modal(`<h2>ملفي</h2><label>القسم</label><select id="sd">${deptOpts(s.dept)}</select><label>الشعبة / المجموعة</label><input id="sc" value="${esc(s.cls)}"><div class="acts"><button class="btn" onclick="saveProf()">حفظ</button>${okc}</div>`)}
+function saveProf(){const s=stu();s.dept=$('#sd').value;s.cls=$('#sc').value.trim();save();closeModal();render()}
+function delMsg(id){DB.messages=DB.messages.filter(m=>m.id!==id);openId=null;save();render()}
+function exportCsv(){const q=c=>'"'+String(c??'').replace(/"/g,'""')+'"',rows=[['الاسم','الشعبة','القسم','المهام المعتمدة']].concat(DB.students.map(s=>[s.name,s.cls,s.dept,DB.tasks.filter(t=>t.sid===s.id&&t.status==='approved').length])),a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(String.fromCharCode(65279)+rows.map(r=>r.map(q).join(',')).join(String.fromCharCode(10)));a.download='team.csv';a.click()}
+
+function vDash(){
+  if(!user)return guest();
+  let st;
+  if(isT()){
+    const scoped=DB.students.filter(s=>(!adDept||s.dept===adDept)&&(!acls||s.cls===acls)),ids=new Set(scoped.map(s=>s.id));
+    const pend=DB.tasks.filter(t=>t.status==='pending'&&(!adDept||t.dept===adDept)&&(!acls||scoped.some(s=>s.id===t.sid))).length;
+    const approved=DB.tasks.filter(t=>t.status==='approved'&&ids.has(t.sid)).length;
+    st=stat(pend,'مهام بانتظار المراجعة')+stat(scoped.length,'أعضاء ضمن التصفية')+stat(approved,'مهام معتمدة')+stat((DB.chats||[]).length,'رسائل الدردشة الحية');
+  } else {
+    const mine=DB.tasks.filter(t=>t.sid===stu().id),tot=allT(dept()).length,ap=mine.filter(t=>t.status==='approved').length;
+    const wsCount=(DB.workspaces?.[dept()]||[]).length;
+    const myChats=(DB.chats||[]).filter(c=>c.fromEntity===dept()||c.toEntity===dept()||c.office===dept()).length;
+    st=stat(Math.max(0,tot-ap),'مهام متبقية')+stat(ap,'مهام معتمدة')+stat(wsCount,'سجلات القسم')+stat(myChats,'رسائل المكتب الحية');
+  }
+  const rec=DB.messages.slice(-4).reverse();
+  const filters=isT()?`<div class="filters"><select onchange="adDept=this.value;acls='';render()" aria-label="تصفية القسم"><option value="">كل الأقسام</option>${DEPTS.map(d=>`<option ${adDept===d?'selected':''}>${d}</option>`).join('')}</select><select onchange="acls=this.value;render()" aria-label="تصفية الشعبة"><option value="">كل الشعب</option>${[...new Set(DB.students.filter(s=>!adDept||s.dept===adDept).map(s=>s.cls).filter(Boolean))].map(c=>`<option ${acls===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>`:'';
+  let deadline='';
+  if(stu()){const defs=allT(dept());const overdue=defs.filter(d=>{const e=last(stu().id,d.k);return d.due&&d.due<today()&&(!e||e.status!=='approved')});if(overdue.length)deadline=`<div class="deadline-callout danger"><b>تنبيه مهام متأخرة:</b> لديك ${overdue.length} مهمة تحتاج متابعة.</div>`}
+  const quick=isT()
+    ? `<div class="quick-actions"><button class="quick-action" onclick="go('admin')"><b>🎓</b><span>مراجعة المهام</span></button><button class="quick-action" onclick="go('chat')"><b>💬</b><span>دردشة المكاتب</span></button><button class="quick-action" onclick="go('inbox')"><b>✉️</b><span>تقارير الأقسام</span></button></div>`
+    : `<div class="quick-actions"><button class="quick-action" onclick="go('tasks')"><b>📋</b><span>مهامي</span></button><button class="quick-action" onclick="go('chat')"><b>💬</b><span>الدردشة الحية</span></button><button class="quick-action" onclick="msgForm()"><b>📤</b><span>رفع تقرير</span></button></div>`;
+  const hero=`<div class="card hero"><div style="flex:1"><h2 style="color:#fff;border:0;margin:0">${isT()?'أهلاً بك أيها المدير 👋':'أهلاً '+esc(stu().name)+' 👋'}</h2><div>${isT()?'تابع مهام الأقسام وتقاريرها وتواصل مباشرة مع كل مكتب عبر الدردشة الحية.':'بيئة عمل تطبيقية لقسم '+esc(dept())+' — نفّذ المهام، ارفع التقارير وتواصل مع المدير وبقية الأقسام.'}</div></div></div>`;
+  return`${hero}${annH()}${boardH()}${filters}${deadline}<div class="grid">${st}</div>${quick}
+<div class="card"><h2>آخر التقارير والمراسلات</h2>${rec.length?rec.map(m=>`<div style="padding:8px 0;border-bottom:1px solid var(--bd)"><b>${esc(m.subject)}</b> <span class="mu">من ${esc(m.from)} إلى ${esc(m.to)}</span></div>`).join(''):'<div class="empty">لا يوجد نشاط بعد</div>'}</div>`}
+
+function vTasks(){
+  if(!stu())return guest();
+  const s=stu(),defs=allT(s.dept);
+  const dn=new Set(DB.tasks.filter(t=>t.sid===s.id&&t.status==='approved').map(t=>t.key)).size;
+  const pct=defs.length?Math.round(dn/defs.length*100):0;
+  const visible=defs.filter(d=>{const e=last(s.id,d.k),st=e?e.status:'available',over=d.due&&d.due<today()&&st!=='approved';const q=(d.t+' '+d.d).toLowerCase().includes(taskSearch.toLowerCase());return q&&(taskFilter==='all'||(taskFilter==='overdue'?over:taskFilter===st))});
+  return`<div class="card"><div class="row"><b>تقدمك في المهام</b><span>${dn} / ${defs.length} (${pct}%)</span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" style="margin-top:8px"><i style="width:${pct}%"></i></div></div>
+<div class="filters"><input type="search" placeholder="🔍 البحث في المهام" value="${esc(taskSearch)}" onchange="taskSearch=this.value;render()" aria-label="البحث في المهام"><select onchange="taskFilter=this.value;render()" aria-label="تصفية المهام"><option value="all">كل الحالات</option><option value="available" ${taskFilter==='available'?'selected':''}>متاحة</option><option value="pending" ${taskFilter==='pending'?'selected':''}>بانتظار التقييم</option><option value="approved" ${taskFilter==='approved'?'selected':''}>معتمدة</option><option value="needs_revision" ${taskFilter==='needs_revision'?'selected':''}>تحتاج مراجعة</option><option value="overdue" ${taskFilter==='overdue'?'selected':''}>متأخرة</option></select></div>`+visible.map(d=>{const e=last(s.id,d.k),st=e?e.status:'available',over=d.due&&d.due<today()&&st!=='approved',badge=over?'overdue':st;
+    return`<div class="card task-card ${over?'overdue':''}"><div class="row"><div><b>${esc(d.t)}</b><br><span class="mu">${esc(d.d)}${d.due?' · ⏰ آخر موعد: '+d.due+(over?' (متأخرة)':''):''}</span></div><span class="st ${badge}">${over?ST.overdue:ST[st]}</span></div>
+${st!=='pending'?`<button class="btn sm" style="margin-top:10px" onclick="taskForm('${d.k}')">${st==='available'?'بدء المهمة':st==='approved'?'مهمة جديدة ↻':'إعادة المحاولة'}</button>`:''}
+${e?`<details class="box"><summary>عرض ما أرسلته</summary>${Object.entries(e.data||{}).map(([k,v])=>`<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join('')}${e.attachments?.length?attachmentMarkup(e.attachments):''}</details>`:''}${e&&e.score?`<div class="mu">التقييم: ${esc(e.score)}</div>`:''}${e&&e.feedback?`<div class="box"><b>ملاحظة المدير:</b> ${esc(e.feedback)}</div>`:''}</div>`}).join('')||'<div class="empty">لا توجد مهام لقسمك</div>'}
+
+function taskForm(k){
+  const d=tdef(dept(),k);if(!d)return;
+  modal.taskKey=k;
+  modal(`<h2>${esc(d.t)}</h2><p class="mu">${esc(d.d)}</p>${d.attachments?.length?`<div class="attachment-box"><b>مرفقات الإدارة</b>${attachmentMarkup(d.attachments)}</div>`:''}`+d.f.map(f=>{const n=f.endsWith('#');return`<label>${esc(f.replace('#',''))}</label><input data-f="${esc(f.replace('#',''))}" type="${n?'number':'text'}" ${n?'min="0" step="any"':''}>`}).join('')
+  +(d.refer?`<label>إحالة إلى قسم (اختياري)</label><select id="tref"><option value="">— بدون إحالة —</option>${DEPTS.filter(x=>x!==dept()).map(x=>`<option>${x}</option>`).join('')}</select>`:'')
+  +(d.msg?`<div class="warn">⚠️ سيُرسل هذا التقرير تلقائياً إلى ${esc(d.msg)}.</div>`:'')
+  +`<div class="attachment-box"><label for="task-answer-files">إرفاق ملفات الإجابة من الجهاز</label><input id="task-answer-files" type="file" multiple accept="${ATT_ACCEPT}"><div class="file-drop-hint">PDF أو Word أو Excel أو PowerPoint أو صور — حتى 1 ميغابايت لكل ملف، و3 ملفات كحد أقصى.</div></div>`
+  +`<div class="acts"><button class="btn" onclick="submitTask('${k}')">إرسال للمراجعة</button><button class="btn o" onclick="closeModal()">إلغاء</button></div>`)}
+
+async function submitTask(k){
+  const d=tdef(dept(),k),data={};let ok=true;
+  document.querySelectorAll('#modal [data-f]').forEach(i=>{if(!i.value.trim())ok=false;data[i.dataset.f]=i.value.trim()});
+  if(!ok)return toast('يرجى تعبئة جميع الحقول','e');
+  const attachments=await readAttachmentFiles($('#task-answer-files'));
+  const s=stu(),e0=last(s.id,k),e=e0&&e0.status!=='approved'?e0:null;
+  if(e){e.data=data;e.attachments=attachments;e.status='pending';e.feedback='';e.due=d.due||''}else DB.tasks.push({id:uid(),sid:s.id,dept:s.dept,key:k,data,attachments,status:'pending',feedback:'',due:d.due||''});
+  const body=Object.entries(data).map(([a,b])=>a+': '+b).join('\n'),ref=$('#tref')?.value;
+  if(d.msg)sendRaw(d.msg,'report','important',d.t+' — '+s.name,body);
+  if(ref)sendRaw(ref,'referral','important','إحالة: '+d.t,body);
+  save();closeModal();render();toast('تم إرسال المهمة للمراجعة','s');beep(true)}
+
+function sendRaw(to,type,priority,subject,body){
+  const senderLabel=isT()?DIRECTOR:`${dept()}${stu()?.name?' ('+stu().name+')':''}`;
+  DB.messages.push({id:uid(),from:myEntity(),fromLabel:senderLabel,to,type,priority,subject,body,status:'sent',reply:'',at:Date.now()});
+}
+
+/* التقارير والمراسلات الرسمية بين الأقسام وبعضها وبين الأقسام والمدير */
+function vInbox(){
+  if(!user)return guest();
+  const me=myEntity();
+  let ms=DB.messages.slice().reverse().filter(m=>!msq||(m.subject+m.body+(m.fromLabel||m.from)+m.to).includes(msq));
+  if(stu()){
+    ms=ms.filter(m=>filter==='inbox'?m.to===me:filter==='sent'?m.from===me:(m.to===me||m.from===me));
+  }else if(isT()){
+    ms=ms.filter(m=>filter==='inbox'?m.to===DIRECTOR:filter==='sent'?m.from===DIRECTOR:true);
+  }
+  if(priFilter!=='all')ms=ms.filter(m=>m.priority===priFilter);
+  const m=DB.messages.find(x=>x.id===openId);
+  const canReply=m&&m.to===me&&(m.status==='sent'||m.status==='read');
+
+  return`<div class="filters">
+    <button class="btn g" onclick="msgForm()">+ رفع تقرير / مراسلة</button>
+    <button class="btn o sm" onclick="markAllRead()">✓ تعيين الوارد مقروءاً</button>
+    <input type="search" placeholder="🔍 بحث في التقارير والرسائل" value="${esc(msq)}" onchange="msq=this.value;render()" aria-label="البحث في الرسائل">
+    <select onchange="filter=this.value;render()" aria-label="نوع الرسائل">${[['all',isT()?'كل تقارير الشركة':'كل المراسلات'],['inbox','الواردة إليّ'],['sent','الصادرة مني']].map(o=>`<option value="${o[0]}" ${filter===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
+    <select onchange="priFilter=this.value;render()" aria-label="الأولوية"><option value="all">كل الأولويات</option>${Object.entries(PRI).map(([k,v])=>`<option value="${k}" ${priFilter===k?'selected':''}>${v}</option>`).join('')}</select>
+  </div>`
+  +(ms.map(x=>`<div class="msg ${x.id===openId?'on':''}" onclick="openMsg('${x.id}')"><div class="row mu"><span>من: ${esc(x.fromLabel||x.from)} ← إلى: ${esc(x.to)}</span><span><span class="st ${x.status}">${ST[x.status]||'مقروءة'}</span> ${PRI[x.priority]||PRI.normal}</span></div><b>${esc(x.subject)}</b> <span class="mu">(${esc(TYPES[x.type]||'مراسلة')})</span><div class="pv">${esc(x.body)}</div></div>`).join('')||'<div class="card empty">لا توجد تقارير أو مراسلات مطابقة</div>')
+  +(m?`<div class="card"><h2>${esc(m.subject)}</h2><div class="mu">${TYPES[m.type]||''} · من ${esc(m.fromLabel||m.from)} إلى ${esc(m.to)} · ${new Date(m.at).toLocaleString('ar')}</div>
+  <div class="box" style="white-space:pre-wrap">${esc(m.body)}</div>${m.link?`<a href="${esc(m.link)}" target="_blank" rel="noopener">🔗 المرفق الخارجي</a>`:''}${m.attachments?.length?`<div class="attachment-box"><b>مرفقات التقرير</b>${attachmentMarkup(m.attachments)}</div>`:''}${(m.from===me)||isT()?`<button class="btn d sm" style="float:left" onclick="delMsg('${m.id}')">حذف</button>`:''}${m.reply?`<div class="reply"><b>الرد / الاعتماد (${esc(m.to)}):</b><br>${esc(m.reply)}</div>`:''}
+  ${canReply?`<label>اكتب ردك أو ملاحظات الاعتماد</label><textarea id="rb"></textarea><button class="btn g" style="margin-top:8px" onclick="reply('${m.id}')">إرسال الرد</button>`:''}</div>`:'');
+}
+function openMsg(id){
+  const m=DB.messages.find(x=>x.id===id);openId=id;
+  if(m&&m.to===myEntity()&&m.status==='sent'){m.status='read';save()}
+  render();beep(false);
+}
+function markAllRead(){
+  const me=myEntity();let count=0;
+  DB.messages.forEach(m=>{if(m.to===me&&m.status==='sent'){m.status='read';count++}});
+  save();render();toast(count?'تم تعيين '+count+' رسالة كمقروءة':'لا توجد رسائل غير مقروءة','s');beep(false);
+}
+function reply(id){
+  const m=DB.messages.find(x=>x.id===id),v=$('#rb').value.trim();
+  if(!v)return toast('اكتب الرد أولاً','e');
+  m.reply=v;m.status='reviewed';save();render();toast('تم إرسال الرد','s');
+}
+function msgForm(){
+  const me=myEntity();
+  const targets=ALL_ENTITIES.filter(d=>d!==me);
+  modal(`<h2>رفع تقرير / إرسال مراسلة</h2>
+  <label>الجهة المستلمة (المدير أو أي قسم)</label>
+  <select id="mt">${targets.map(d=>`<option value="${esc(d)}">${d===DIRECTOR?'👔 المدير العام':('🏢 '+esc(d))}</option>`).join('')}</select>
+  <label>نوع المراسلة</label><select id="my">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+  <label>الأولوية</label><select id="mp">${Object.entries(PRI).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+  <label>عنوان التقرير / الموضوع</label><input id="ms" placeholder="مثال: تقرير الأداء الشهري أو طلب تنسيق">
+  <label>محتوى التقرير / التفاصيل</label><textarea id="mb" placeholder="اكتب ملخص التقرير والنتائج أو الطلب..."></textarea>
+  <label>رابط مرفق خارجي (اختياري)</label><input id="ml" placeholder="https://...">
+  <div class="attachment-box"><label for="message-files">إرفاق ملفات التقرير من الجهاز</label><input id="message-files" type="file" multiple accept="${ATT_ACCEPT}"><div class="file-drop-hint">PDF، Word، Excel، PowerPoint أو صور — حتى 1 ميغابايت لكل ملف.</div></div>
+  <div class="acts"><button class="btn g" onclick="sendMsg()">إرسال التقرير</button><button class="btn o" onclick="closeModal()">إلغاء</button></div>`);
+}
+async function sendMsg(){
+  const s=$('#ms').value.trim(),b=$('#mb').value.trim();
+  if(!s||!b)return toast('يرجى تعبئة العنوان والمحتوى','e');
+  sendRaw($('#mt').value,$('#my').value,$('#mp').value,s,b);
+  const l=$('#ml').value.trim();
+  const attachments=await readAttachmentFiles($('#message-files'));
+  if(/^https?:\/\//.test(l))DB.messages[DB.messages.length-1].link=l;
+  if(attachments.length)DB.messages[DB.messages.length-1].attachments=attachments;
+  save();closeModal();render();toast('تم إرسال التقرير بنجاح','s');beep(true);
+}
+
+function vReports(){
+  if(!stu())return guest();
+  const s=stu(),ts=DB.tasks.filter(t=>t.sid===s.id),n=x=>ts.filter(t=>t.status===x).length;
+  const scores=ts.map(t=>+t.score).filter(v=>v>=0&&v<=100);
+  const avg=scores.length?Math.round(scores.reduce((a,v)=>a+v,0)/scores.length):0;
+  const states=[['approved','معتمدة','#059669'],['pending','قيد المراجعة','#d97706'],['needs_revision','تحتاج مراجعة','#dc2626']];
+  const max=Math.max(1,...states.map(x=>n(x[0])));
+  const chart=`<div class="card"><h2>مؤشر الأداء التطبيقي</h2><div style="display:flex;align-items:flex-end;gap:10px;height:150px;padding:18px 12px 8px;border-bottom:1px solid var(--bd)">${states.map(x=>`<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%"><i style="height:${Math.max(4,n(x[0])/max*100)}%;background:${x[2]};width:min(42px,70%);border-radius:5px 5px 0 0;display:block"></i><b>${n(x[0])}</b><span style="font-size:.78rem;color:var(--mu)">${x[1]}</span></div>`).join('')}</div><div class="row" style="margin-top:10px"><span class="mu">متوسط التقييم</span><b>${avg} / 100</b></div></div>`;
+  return`<div class="grid">${stat(n('approved'),'معتمدة')}${stat(n('pending'),'قيد المراجعة')}${stat(n('needs_revision'),'تحتاج مراجعة')}${stat(ts.length,'إجمالي المهام')}</div>${chart}
+<div class="card"><h2>سجل المهام</h2><div class="tw"><table><thead><tr><th>المهمة</th><th>الحالة</th><th>ملاحظة المدير</th></tr></thead><tbody>
+${ts.map(t=>`<tr><td>${esc(tdef(t.dept,t.key)?.t||t.title||t.key)}${t.attachments?.length?`<div class="attachment-list">${attachmentMarkup(t.attachments)}</div>`:''}</td><td><span class="st ${t.status}">${ST[t.status]}</span></td><td>${esc(t.feedback)||'-'}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">لا توجد مهام بعد</td></tr>'}</tbody></table></div></div>`}
+
+function vAdmin(){
+  if(!isT())return guest();
+  const pend=DB.tasks.filter(t=>t.status==='pending');
+  return`<div class="card"><div class="row" style="align-items:center"><h2 style="margin:0">مراجعة المهام المرسلة (${pend.length})</h2>${pend.length?`<div class="row" style="margin:0"><button class="btn sm" onclick="confirmGradeAll('approved')">اعتماد الكل</button><button class="btn o sm" onclick="confirmGradeAll('needs_revision')">إعادة الكل للمراجعة</button></div>`:''}</div>${pend.map(t=>{const s=DB.students.find(x=>x.id===t.sid);
+  const externalAttachment=/^https?:\/\//i.test(t.attachment||'')?`<p><a href="${esc(t.attachment)}" target="_blank" rel="noopener noreferrer">🔗 فتح المرفق الخارجي</a></p>`:'';
+  const localAttachments=t.attachments?.length?`<div class="attachment-box"><b>مرفقات العمل</b>${attachmentMarkup(t.attachments)}</div>`:'';
+  return`<div class="card" style="border-color:var(--ac)"><b>${esc(tdef(t.dept,t.key)?.t||t.title||t.key)}</b>${t.workType?` <span class="mu">— ${esc(t.workType)}</span>`:''} — ${esc(s?.name||'؟')} <span class="mu">(${esc(t.dept)})</span>
+<div class="box">${Object.entries(t.data||{}).map(([k,v])=>`<b>${esc(k)}:</b> ${esc(v)}`).join('<br>')}${externalAttachment}${localAttachments}</div>
+<div class="row"><input id="sc-${t.id}" type="number" min="0" max="100" placeholder="التقييم (0-100)" style="width:120px"><input id="fb-${t.id}" placeholder="ملاحظات المدير (اختياري)" style="flex:1;min-width:160px"><button class="btn sm" onclick="grade('${t.id}','approved')">اعتماد</button><button class="btn o sm" onclick="grade('${t.id}','needs_revision')">تحتاج مراجعة</button></div></div>`}).join('')||'<div class="empty">لا توجد مهام بانتظار المراجعة</div>'}</div>
+<div class="card"><h2>أعضاء المكاتب</h2><div class="filters"><select onchange="adDept=this.value;acls='';render()"><option value="">كل الأقسام</option>${DEPTS.map(d=>`<option ${d===adDept?'selected':''}>${d}</option>`).join('')}</select><select onchange="acls=this.value;render()"><option value="">كل الشعب</option>${[...new Set(DB.students.filter(s=>!adDept||s.dept===adDept).map(s=>s.cls).filter(Boolean))].map(c=>`<option ${c===acls?'selected':''}>${esc(c)}</option>`).join('')}</select></div><div class="tw"><table><thead><tr><th>الاسم</th><th>الشعبة</th><th>القسم</th><th>المعتمدة</th><th></th></tr></thead><tbody>
+${DB.students.filter(s=>(!adDept||s.dept===adDept)&&(!acls||s.cls===acls)).map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.cls)||'-'}</td><td>${esc(s.dept)}</td><td>${DB.tasks.filter(t=>t.sid===s.id&&t.status==='approved').length}</td><td><button class="btn o sm" onclick="stuForm('${s.id}')">تعديل</button> <button class="btn d sm" onclick="delStu('${s.id}')">حذف</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا يوجد أعضاء مطابقون للتصفية</td></tr>'}</tbody></table></div></div>
+<div class="card"><h2>أدوات المدير</h2><div class="row" style="margin-bottom:14px"><button class="btn" onclick="taskNew()">+ مهمة جديدة</button><button class="btn g" onclick="annNew()">📢 إعلان</button><button class="btn o" onclick="go('chat')">💬 دردشة المكاتب</button></div><h2>إدارة البيانات</h2><div class="row"><button class="btn o" onclick="exportData()">⬇️ نسخة JSON</button><button class="btn o" onclick="importData()">♻️ استعادة نسخة JSON</button><button class="btn o" onclick="exportCsv()">📄 تصدير CSV</button><button class="btn o" onclick="print()">🖨️ طباعة</button><button class="btn d" onclick="resetAll()">إعادة ضبط الشركة</button></div></div>`}
+
+function grade(id,status){const t=DB.tasks.find(x=>x.id===id);if(!t)return;t.status=status;t.seen=false;t.feedback=$('#fb-'+id).value.trim();t.score=$('#sc-'+id)?.value||'';if(status==='approved')fx(t);save();render();toast(status==='approved'?'تم اعتماد المهمة':'تم إرسال المهمة للمراجعة',status==='approved'?'s':'e');beep(status==='approved')}
+function confirmGradeAll(status){const count=DB.tasks.filter(t=>t.status==='pending').length;if(!count)return;const label=status==='approved'?'اعتماد':'إعادة للمراجعة';modal(`<h2>${label} جميع المهام؟</h2><p>سيتم تطبيق القرار على ${count} مهمة بانتظار المراجعة.</p><div class="acts"><button class="btn ${status==='approved'?'':'d'}" onclick="gradeAll('${status}')">${label}</button><button class="btn o" onclick="closeModal()">إلغاء</button></div>`)}
+function gradeAll(status){let count=0;DB.tasks.filter(t=>t.status==='pending').forEach(t=>{t.status=status;t.seen=false;t.feedback='قرار جماعي من المدير';t.score=$('#sc-'+t.id)?.value||'';if(status==='approved')fx(t);count++});save();closeModal();render();toast('تم تنفيذ القرار على '+count+' مهمة',status==='approved'?'s':'e')}
+function exportData(){const a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(DB,null,2));a.download='interactive-company-backup.json';a.click()}
+function validBackup(x){return x&&typeof x==='object'&&Array.isArray(x.students)&&Array.isArray(x.tasks)&&Array.isArray(x.messages)&&x.company&&typeof x.company==='object'}
+let pendingImport=null;
+function importData(){const i=document.createElement('input');i.type='file';i.accept='application/json,.json';i.onchange=()=>{const f=i.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{let x;try{x=JSON.parse(String(r.result))}catch(e){toast('ملف JSON غير صالح','e');return}if(!validBackup(x))return toast('ملف النسخة غير متوافق','e');pendingImport=x;modal(`<h2>استعادة نسخة احتياطية</h2><p>سيتم استبدال بيانات الشركة الحالية بهذه النسخة.</p><div class="acts"><button class="btn d" onclick="confirmImport()">استعادة</button><button class="btn o" onclick="closeModal()">إلغاء</button></div>`)};r.readAsText(f,'UTF-8')};i.click()}
+function confirmImport(){if(!validBackup(pendingImport))return toast('النسخة غير صالحة','e');DB=pendingImport;if(!Array.isArray(DB.chats))DB.chats=[];pendingImport=null;save();closeModal();render();toast('تمت استعادة النسخة الاحتياطية','s');beep(true)}
+function resetAll(){modal(`<h2>إعادة الضبط</h2><p>سيتم حذف جميع الأعضاء والمهام والرسائل والدردشات. لا يمكن التراجع.</p><div class="acts"><button class="btn d" onclick="DB=fresh();save();closeModal();render();toast('تمت إعادة الضبط','s')">نعم، احذف</button><button class="btn o" onclick="closeModal()">إلغاء</button></div>`)}
+
+cloudBoot();
+</script>
+</body>
+</html>
