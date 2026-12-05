@@ -5,79 +5,131 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الشركة الافتراضية التفاعلية — تسجيل الدخول</title>
 <link rel="icon" href="data:,">
-
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
 
 <style>
-:root {
-  --pri: #3b82f6;
-  --pri2: #2563eb;
-  --bg: #0f172a;
-  --sf: rgba(30, 41, 59, 0.88);
-  --tx: #f8fafc;
-  --mu: #94a3b8;
-  --bd: #334155;
-  --ac: #10b981;
-  --no: #ef4444;
+:root{
+  --brand-900:#0b1220;
+  --brand-800:#111a2e;
+  --brand-700:#1b2942;
+  --gold-500:#c9a96e;
+  --gold-600:#b8894a;
+  --gold-100:#f6e7c6;
+  --tx:#f8fafc;
+  --mu:#94a3b8;
+  --bd:#2a3448;
+  --no:#ef4444;
+  --ok:#10b981;
+  --font-ui:'Tajawal',system-ui,sans-serif;
+  --font-display:'Cairo',system-ui,sans-serif;
+  --r-md:12px;
+  --r-lg:18px;
+  --r-xl:24px;
+  --sh-3:0 30px 60px -20px rgba(0,0,0,.65);
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { min-height: 100%; font-family: 'Tajawal', 'Cairo', sans-serif; background: var(--bg); color: var(--tx); overflow-x: hidden; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;font-family:var(--font-ui);background:var(--brand-900);color:var(--tx);overflow-x:hidden}
 
-.bg-animation { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; overflow: hidden; }
-.shape { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.38; animation: float 10s infinite alternate; }
-.shape1 { width: 400px; height: 400px; background: #3b82f6; top: -100px; left: -100px; }
-.shape2 { width: 500px; height: 500px; background: #6366f1; bottom: -150px; right: -100px; animation-delay: -3s; }
-.shape3 { width: 300px; height: 300px; background: #10b981; top: 40%; left: 30%; animation-delay: -6s; }
-@keyframes float { 100% { transform: translateY(-30px) scale(1.1); } }
-
-.wrap { position: relative; z-index: 1; width: 100%; max-width: 430px; margin: 0 auto; padding: 40px 20px; display: flex; flex-direction: column; justify-content: center; min-height: 100vh; }
-.brand { text-align: center; margin-bottom: 26px; }
-.brand h1 { font-family: 'Cairo', sans-serif; font-size: 1.95rem; font-weight: 700; color: #fff; margin-bottom: 8px; text-shadow: 0 4px 10px rgba(0,0,0,0.35); }
-.brand p { color: var(--mu); font-size: 1rem; }
-
-.card { background: var(--sf); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 20px; padding: 30px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.55); }
-.card h2 { font-family: 'Cairo', sans-serif; font-size: 1.45rem; margin-bottom: 8px; color: #fff; }
-.card .hint { color: var(--mu); font-size: 0.9rem; margin-bottom: 20px; }
-label { display: block; color: #cbd5e1; font-weight: 500; font-size: 0.9rem; margin-bottom: 6px; }
-input, select { width: 100%; padding: 12px 14px; border-radius: 10px; background: rgba(15, 23, 42, 0.65); border: 1px solid var(--bd); color: #fff; font-family: inherit; font-size: 1rem; margin-bottom: 16px; transition: all 0.25s; }
-input:focus, select:focus { outline: none; border-color: var(--pri); box-shadow: 0 0 0 3px rgba(59,130,246,0.22); }
-select option { background: #1e293b; color: #fff; }
-
-/* كبسات 3D */
-.btn {
-  display: inline-flex; justify-content: center; align-items: center; width: 100%; padding: 13px 16px;
-  border-radius: 11px; border: 1px solid rgba(255,255,255,0.18);
-  background: linear-gradient(180deg, #60a5fa, var(--pri2)); color: #fff;
-  font-weight: 700; font-size: 1rem; cursor: pointer;
-  transition: transform .14s ease, box-shadow .14s ease, filter .14s ease;
-  margin-top: 6px; font-family: inherit;
-  box-shadow: 0 5px 0 #172554, 0 10px 20px rgba(37,99,235,0.35), inset 0 1px 0 rgba(255,255,255,0.45);
-  transform: translateY(-2px);
+.bg-animation{position:fixed;inset:0;z-index:-1;overflow:hidden;
+  background:
+    radial-gradient(900px 500px at 80% 0%, rgba(201,169,110,.18), transparent 60%),
+    radial-gradient(800px 600px at 0% 100%, rgba(59,130,246,.14), transparent 55%),
+    var(--brand-900);
 }
-.btn:hover { transform: translateY(-4px); filter: brightness(1.04); box-shadow: 0 7px 0 #172554, 0 14px 26px rgba(37,99,235,0.45), inset 0 1px 0 rgba(255,255,255,0.55); }
-.btn:active { transform: translateY(3px) scale(.985); box-shadow: 0 1px 0 #172554, inset 0 2px 5px rgba(0,0,0,0.35); }
-.btn.d {
-  background: linear-gradient(180deg, #f87171, #dc2626);
-  box-shadow: 0 5px 0 #7f1d1d, 0 10px 20px rgba(239,68,68,0.35), inset 0 1px 0 rgba(255,255,255,0.45);
+.shape{position:absolute;border-radius:50%;filter:blur(90px);opacity:.26;animation:float 12s infinite alternate}
+.shape1{width:420px;height:420px;background:var(--gold-500);top:-120px;left:-120px}
+.shape2{width:520px;height:520px;background:#3b82f6;bottom:-160px;right:-120px;animation-delay:-4s}
+.shape3{width:320px;height:320px;background:#7a5cff;top:40%;left:30%;animation-delay:-8s;opacity:.18}
+@keyframes float{100%{transform:translateY(-30px) scale(1.08)}}
+
+.wrap{position:relative;z-index:1;width:100%;max-width:440px;margin:0 auto;padding:44px 20px;
+  display:flex;flex-direction:column;justify-content:center;min-height:100vh}
+
+.brand{text-align:center;margin-bottom:28px}
+.brand h1{
+  font-family:var(--font-display);font-size:2rem;font-weight:800;
+  line-height:1.25;margin-bottom:10px;letter-spacing:.2px;
+  background:linear-gradient(180deg,var(--gold-100),var(--gold-500));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
 }
-.btn.d:hover { box-shadow: 0 7px 0 #7f1d1d, 0 14px 26px rgba(239,68,68,0.45), inset 0 1px 0 rgba(255,255,255,0.55); }
-.btn.d:active { box-shadow: 0 1px 0 #7f1d1d, inset 0 2px 5px rgba(0,0,0,0.35); }
+.brand p{color:var(--mu);font-size:.98rem}
 
-.auth-toggle { text-align: center; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--bd); font-size: 0.9rem; color: var(--mu); }
-.auth-toggle span { margin-left: 5px; }
-.auth-toggle button { background: none; border: none; color: #60a5fa; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 0.92rem; }
-.auth-toggle button:hover { text-decoration: underline; }
+.card{
+  background:linear-gradient(180deg,rgba(20,26,39,.94),rgba(17,26,46,.94));
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(201,169,110,.20);
+  border-radius:var(--r-xl);
+  padding:32px 28px;
+  box-shadow:var(--sh-3), inset 0 1px 0 rgba(255,255,255,.06);
+  position:relative;
+}
+.card::before{
+  content:"";position:absolute;top:0;left:20%;right:20%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold-500),transparent);
+  border-radius:2px;opacity:.85;
+}
+.card h2{font-family:var(--font-display);font-size:1.45rem;margin-bottom:8px;color:#fff;font-weight:700}
+.card .hint{color:var(--mu);font-size:.9rem;margin-bottom:22px;line-height:1.6}
 
-.err, .ok { padding: 12px; border-radius: 10px; margin-top: 16px; font-size: 0.9rem; text-align: center; display: none; }
-.err { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
-.ok { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
-.show { display: block; }
-.teacher-only { display: none; }
-.mode-teacher .teacher-only { display: block; }
-.mode-teacher .student-only { display: none; }
-.spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: sp 0.7s linear infinite; margin-right: 8px; }
-@keyframes sp { to { transform: rotate(360deg); } }
+label{display:block;color:#cbd5e1;font-weight:600;font-size:.86rem;margin-bottom:7px;letter-spacing:.1px}
+input,select{
+  width:100%;padding:12px 14px;border-radius:var(--r-md);
+  background:rgba(15,23,42,.72);border:1px solid var(--bd);
+  color:#fff;font-family:inherit;font-size:.97rem;margin-bottom:16px;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s;
+}
+input::placeholder{color:#5d6478}
+input:focus,select:focus{
+  outline:none;border-color:var(--gold-600);background:rgba(15,23,42,.9);
+  box-shadow:0 0 0 3px rgba(184,137,74,.18);
+}
+select option{background:#1e293b;color:#fff}
+
+.btn{
+  display:inline-flex;justify-content:center;align-items:center;width:100%;
+  padding:13px 18px;border-radius:var(--r-md);
+  border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(180deg,#d4b681,var(--gold-600));
+  color:#1a1206;font-weight:800;font-size:1rem;cursor:pointer;
+  font-family:inherit;margin-top:8px;
+  transition:transform .14s ease,box-shadow .14s ease,filter .14s;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.35),
+    0 8px 20px rgba(184,137,74,.35),
+    0 2px 0 #6b4e28;
+}
+.btn:hover{filter:brightness(1.05);transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 26px rgba(184,137,74,.45),0 2px 0 #6b4e28}
+.btn:active{transform:translateY(2px);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.3),0 0 0 #6b4e28}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;filter:none}
+.btn.d{
+  background:linear-gradient(180deg,#e25a5a,#c33b3b);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 20px rgba(195,59,59,.32),0 2px 0 #6f1e1e;
+}
+
+.auth-toggle{text-align:center;margin-top:22px;padding-top:20px;border-top:1px solid var(--bd);font-size:.9rem;color:var(--mu)}
+.auth-toggle span{margin-left:5px}
+.auth-toggle button{background:none;border:none;color:var(--gold-500);font-weight:700;cursor:pointer;font-family:inherit;font-size:.93rem;padding:4px}
+.auth-toggle button:hover{color:var(--gold-100);text-decoration:underline}
+
+.err,.ok{padding:12px 14px;border-radius:var(--r-md);margin-top:16px;font-size:.88rem;text-align:center;display:none;line-height:1.5}
+.err{background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.28)}
+.ok{background:rgba(16,185,129,.14);color:#6ee7b7;border:1px solid rgba(16,185,129,.28)}
+.show{display:block}
+.teacher-only{display:none}
+.mode-teacher .teacher-only{display:block}
+.mode-teacher .student-only{display:none}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);
+  border-top-color:#1a1206;border-radius:50%;animation:sp .7s linear infinite;margin-right:8px;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+@media(max-width:420px){
+  .wrap{padding:28px 14px}
+  .brand h1{font-size:1.7rem}
+  .card{padding:26px 20px}
+}
 </style>
 </head>
 <body>
@@ -100,10 +152,10 @@ select option { background: #1e293b; color: #fff; }
       <div class="student-only">
         <label for="name">الاسم الكامل</label>
         <input id="name" placeholder="الاسم الثلاثي" autocomplete="name">
-        
+
         <label for="pin">كلمة المرور (PIN)</label>
         <input id="pin" type="password" placeholder="أدخل 4 أرقام على الأقل" autocomplete="off">
-        
+
         <label for="dept">المكتب / القسم</label>
         <select id="dept">
           <option>الإدارة العامة</option>
@@ -116,7 +168,7 @@ select option { background: #1e293b; color: #fff; }
 
         <label for="cls">الشعبة / المجموعة (اختياري)</label>
         <input id="cls" placeholder="مثال: 11-أ">
-        
+
         <button class="btn" id="loginBtn" onclick="doLogin()">دخول إلى المكتب</button>
       </div>
 
@@ -154,18 +206,12 @@ if (!init.ok) {
 }
 
 SB.bindHooks({
-  getDB: () => ({}),
-  setDB: () => {},
-  getBase: () => ({}),
-  setBase: () => {},
-  save: () => {},
-  render: () => {},
-  scheduleRender: () => {},
-  fresh: () => ({}),
-  restoreSession: () => {},
+  getDB: () => ({}), setDB: () => {},
+  getBase: () => ({}), setBase: () => {},
+  save: () => {}, render: () => {}, scheduleRender: () => {},
+  fresh: () => ({}), restoreSession: () => {},
   uid: () => Math.random().toString(36).slice(2, 11),
-  toast: (m) => showErr(m),
-  ensureIds: () => {},
+  toast: (m) => showErr(m), ensureIds: () => {},
 });
 
 async function findStudentByName(name) {
